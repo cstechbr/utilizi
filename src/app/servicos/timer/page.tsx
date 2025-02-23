@@ -7,7 +7,16 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Play, Pause, RotateCcw } from "lucide-react"
 
-const TIMER_MODES = {
+type TimerMode = {
+  name: string
+  time: number
+}
+
+type TimerModes = {
+  [key: string]: TimerMode
+}
+
+const TIMER_MODES: TimerModes = {
   custom: { name: "Personalizado", time: 0 },
   pomodoro: { name: "Pomodoro", time: 25 * 60 },
   shortBreak: { name: "Pausa Curta", time: 5 * 60 },

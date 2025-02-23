@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -53,7 +53,7 @@ export default function OrdenadorAlfabetico() {
             />
           </div>
 
-          {/* <div className="space-y-2">
+          <div className="space-y-2">
             <Label>Separador:</Label>
             <RadioGroup value={separador} onValueChange={setSeparador} className="flex ">
               <div className="flex items-center space-x-2">
@@ -65,7 +65,7 @@ export default function OrdenadorAlfabetico() {
                 <Label htmlFor="virgula">Vírgula</Label>
               </div>
             </RadioGroup>
-          </div> */}
+          </div>
 
           <div className="space-y-2">
             <Label>Ordem:</Label>

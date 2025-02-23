@@ -15,7 +15,7 @@ export default function ConverterJSON() {
       const jsonString = JSON.stringify(obj, null, 2)
       setJsonResult(jsonString)
       setError("")
-    } catch (err) {
+    } catch ( error ) {
       setError("Erro ao converter para JSON. Verifique se o texto está no formato correto.")
       setJsonResult("")
     }

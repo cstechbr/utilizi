@@ -1,13 +1,12 @@
 "use client"
-
 import { useState } from "react"
 
 export default function ValidadorCPF() {
-  const [cpf, setCPF] = useState("")
-  const [resultado, setResultado] = useState("")
+  const [cpf, setCPF] = useState('')
+  const [resultado, setResultado] = useState('')
 
   const validarCPF = () => {
-    const cpfLimpo = cpf.replace(/[^\d]/g, "")
+    const cpfLimpo = cpf.replace(/[^\d]/g, '')
 
     if (cpfLimpo.length !== 11 || /^(\d)\1{10}$/.test(cpfLimpo)) {
       setResultado("CPF inválido")
@@ -55,7 +54,7 @@ export default function ValidadorCPF() {
     <div className="w-full min-h-screen">
       <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 mb-3">
       <h1 className="text-3xl font-bold text-green-400/80 mb-1">Validador de CPF</h1>
-      <p className="mb-4 text-black/60">Digite um CPF e clique em "Validar CPF" para verificar se ele é válido ou falso.</p>
+      <p className="mb-4 text-black/60">Digite um CPF e clique em Validar CPF para verificar se ele é válido ou falso.</p>
       </div>
       <div className="container mx-auto px-6 py-8">
       <div className="space-y-4">

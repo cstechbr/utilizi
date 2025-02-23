@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { GlareCard } from "../ui/glare-card";
-import { GlowingEffect } from "../ui/glowing-effect";
 
 
 export function CardServico({link, titulo}: {link: string, titulo: string}) {

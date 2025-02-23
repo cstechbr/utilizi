@@ -1,12 +1,10 @@
 "use client";
-import React, { useState } from "react";
-import { HoveredLink, Menu, MenuItem, ProductItem } from "../ui/navbar-menu";
-import { cn } from "@/lib/utils";
+import React from "react";
 import Link from "next/link";
 
-export function NavbarMenu({ className }: { className?: string }) {
+export function NavbarMenu() {
   return (
-    <nav className="container mx-auto px-6 py-3 flex items-center justify-between ">
+    <nav className="container mx-auto px-6 py-3 flex items-center justify-between">
           <div className="flex items-center justify-between">
             <Link href="/">
               <h1 className="text-2xl font-bold text-green-800/80">Utilizi</h1>

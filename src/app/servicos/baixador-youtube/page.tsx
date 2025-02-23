@@ -1,72 +1,72 @@
 "use client"
 
-import { useState } from "react"
-import { AlertCircle, Download, Video } from "lucide-react"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+// import { useState } from "react"
+// import { AlertCircle, Download, Video } from "lucide-react"
+// import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+// import { Button } from "@/components/ui/button"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+// import { Input } from "@/components/ui/input"
+// import { Label } from "@/components/ui/label"
+// import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+// import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
-interface DownloadOptions {
-  format: "video" | "audio"
-  quality: string
-}
+// interface DownloadOptions {
+//   format: "video" | "audio"
+//   quality: string
+// }
 
 export default function BaixadorYouTube() {
-  const [url, setUrl] = useState("")
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState("")
-  const [downloadUrl, setDownloadUrl] = useState("")
-  const [options, setOptions] = useState<DownloadOptions>({
-    format: "video",
-    quality: "720p",
-  })
+  // const [url, setUrl] = useState("")
+  // const [loading, setLoading] = useState(false)
+  // const [error, setError] = useState("")
+  // const [downloadUrl, setDownloadUrl] = useState("")
+  // const [options, setOptions] = useState<DownloadOptions>({
+  //   format: "video",
+  //   quality: "720p",
+  // })
 
-  const handleDownload = async () => {
-    try {
-      setLoading(true)
-      setError("")
-      setDownloadUrl("")
+  // const handleDownload = async () => {
+  //   try {
+  //     setLoading(true)
+  //     setError("")
+  //     setDownloadUrl("")
 
-      const response = await fetch("/api/youtube", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          url,
-          ...options,
-        }),
-      })
+  //     const response = await fetch("/api/youtube", {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({
+  //         url,
+  //         ...options,
+  //       }),
+  //     })
 
-      const data = await response.json()
+  //     const data = await response.json()
 
-      if (!response.ok) {
-        throw new Error(data.error || "Erro ao fazer download")
-      }
+  //     if (!response.ok) {
+  //       throw new Error(data.error || "Erro ao fazer download")
+  //     }
 
-      setDownloadUrl(data.downloadUrl)
-    } catch (err) {
-      setError(err?.message || "Ocorreu um erro ao processar o download")
-    } finally {
-      setLoading(false)
-    }
-  }
+  //     setDownloadUrl(data.downloadUrl)
+  //   } catch (err) {
+  //     setError(err?.message || "Ocorreu um erro ao processar o download")
+  //   } finally {
+  //     setLoading(false)
+  //   }
+  // }
 
   return (
     <div className="container mx-auto px-6 py-8">
       <Card className="max-w-2xl mx-auto">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Video className="h-6 w-6" />
+            {/* <Video className="h-6 w-6" /> */}
             Baixador de Vídeo do YouTube
           </CardTitle>
           <CardDescription>Baixe vídeos do YouTube em diferentes formatos e qualidades</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
+        {/* <CardContent className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="url">URL do Vídeo</Label>
             <Input
@@ -145,7 +145,7 @@ export default function BaixadorYouTube() {
               </AlertDescription>
             </Alert>
           )}
-        </CardContent>
+        </CardContent> */}
       </Card>
     </div>
   )

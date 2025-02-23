@@ -3,8 +3,8 @@
 import { useState } from "react"
 
 export default function ValidadorRG() {
-  const [rg, setRG] = useState("")
-  const [resultado, setResultado] = useState("")
+  const [rg, setRG] = useState('')
+  const [resultado, setResultado] = useState('')
 
   const validarRG = () => {
     // Remover pontos e traços
@@ -42,7 +42,7 @@ export default function ValidadorRG() {
       </div>
       <div className="container mx-auto px-6 py-8">
       <p className="mb-4">
-        Digite um RG e clique em "Validar RG" para verificar se ele é verdadeiro ou falso de acordo com as regras do
+        Digite um RG e clique em Validar RG para verificar se ele é verdadeiro ou falso de acordo com as regras do
         órgão SSP-SP.
       </p>
       <div className="space-y-4">
