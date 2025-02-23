@@ -31,12 +31,14 @@ export default function RootLayout({
     <html lang="pt-BR">
       <head>
       <Script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3689459107369386" crossOrigin="anonymous"></Script>
+      <Script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></Script>
       </head>
       <body className={inter.className}>
       <NavbarMenu />
       <main>{children}</main>
       <Footer />
         </body>
+        <amp-auto-ads type="adsense" data-ad-client="ca-pub-3689459107369386"></amp-auto-ads>
     </html>
   )
 }
