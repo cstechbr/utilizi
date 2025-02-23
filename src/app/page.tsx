@@ -33,7 +33,6 @@ export default function Home() {
           <CardServico link="/servicos/ordenador-alfabetico" titulo="Ordenador Alfabetico" />
         </div>
       </main>
-      <AdBanner />
     </div>
   )
 }

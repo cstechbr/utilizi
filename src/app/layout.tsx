@@ -5,6 +5,7 @@ import { Metadata } from "next"
 import { NavbarMenu } from "@/components/navmenu"
 import Footer from "@/components/footer"
 import Script from "next/script"
+import AdBanner from "@/components/adbanner"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -38,6 +39,7 @@ export default function RootLayout({
       <main>{children}</main>
       <Footer />
         </body>
+        <AdBanner />
         <amp-auto-ads type="adsense" data-ad-client="ca-pub-3689459107369386"></amp-auto-ads>
     </html>
   )
