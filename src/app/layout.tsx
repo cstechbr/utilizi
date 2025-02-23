@@ -4,6 +4,7 @@ import { Inter } from "next/font/google"
 import { Metadata } from "next"
 import { NavbarMenu } from "@/components/navmenu"
 import Footer from "@/components/footer"
+import Script from "next/script"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -28,6 +29,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR">
+      <head>
+      <Script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3689459107369386" crossOrigin="anonymous"></Script>
+      </head>
       <body className={inter.className}>
       <NavbarMenu />
       <main>{children}</main>
