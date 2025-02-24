@@ -6,13 +6,29 @@ import { NavbarMenu } from "@/components/navmenu"
 import Footer from "@/components/footer"
 import Script from "next/script"
 import AdBanner from "@/components/adbanner"
-import { AdBannerAMP } from "@/components/adBannerAMP"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  // ... seu metadata atual
-}
+    title: 'Utilizi Brasil',
+    description: 'Aqui você encontra várias ferramentas úteis para o seu dia a dia.',
+    keywords: 'lorem ipsum, gerador cpf, gerador rg, gerador cnpj',
+    // favicon: '/cs-favicon.ico',
+    icons: {
+        icon: {
+            url: '/cs-favicon.ico',
+            type: 'image/x-icon',
+        },
+    },
+    openGraph: {
+        title: 'Utilizi',
+        description: 'Aqui você encontra várias ferramentas úteis para o seu dia a dia.',
+        url: 'https://www.utilizibr.com.br',
+        siteName: 'Utilizi Brasil',
+        locale: 'pt_BR',
+        type: 'website',
+    },
+    }
 
 export default function RootLayout({
   children,
