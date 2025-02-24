@@ -7,18 +7,20 @@ import Footer from "@/components/footer"
 import Script from "next/script"
 import AdBanner from "@/components/adbanner"
 import { AdBannerAMP } from "@/components/adBannerAMP"
+import Head from "next/head"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-title: 'Site de Funções Úteis',
-description: 'Gerador de Lorem Ipsum, CPF, RG e CNPJ',
+title: 'Utilizi Brasil',
+description: 'Aqui você encontra várias ferramentas úteis para o seu dia a dia.',
 keywords: 'lorem ipsum, gerador cpf, gerador rg, gerador cnpj',
+// favicon: '/cs-favicon.ico',
 openGraph: {
-    title: 'Site de Funções Úteis',
-    description: 'Gerador de Lorem Ipsum, CPF, RG e CNPJ',
-    url: 'https://seu-site.com',
-    siteName: 'Site de Funções Úteis',
+    title: 'Utilizi',
+    description: 'Aqui você encontra várias ferramentas úteis para o seu dia a dia.',
+    url: 'https://www.utilizibr.com.br',
+    siteName: 'Utilizi Brasil',
     locale: 'pt_BR',
     type: 'website',
 },
@@ -31,14 +33,14 @@ children: React.ReactNode
 }) {
 return (
     <html lang="pt-BR">
-        <head>
+        <Head>
             <Script async
                 src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3689459107369386"
                 crossOrigin="anonymous"
                 strategy="afterInteractive"></Script>
             <Script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></Script>
             <amp-auto-ads type="adsense" data-ad-client="ca-pub-3689459107369386"></amp-auto-ads>
-        </head>
+        </Head>
         <body className={inter.className}>
             <NavbarMenu />
             <main>{children}</main>
