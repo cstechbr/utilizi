@@ -16,14 +16,21 @@
 					<CardServico link="/servicos/gerador-numeros-aleatorios" titulo="Gerador de números aleatórios" />
 					<CardServico link="/servicos/gerador-placa-veiculo" titulo="Gerador de placa de veículo" />
 					<CardServico link="/servicos/gerador-titulo-eleitor" titulo="Gerador de titulo de eleitor" />
+					<CardServico link="/servicos/gerador-cartao-credito" titulo="Gerador de cartão de crédito" />
+					<CardServico link="/servicos/gerador-senha" titulo="Gerador de senha" />
 					<CardServico link="/servicos/calculadora-imc" titulo="Calculadora de IMC" />
 					<CardServico link="/servicos/calculadora-porcentagem" titulo="Calculadora de Porcentagem" />
 					<CardServico link="/servicos/conversor-moeda" titulo="Conversor de Moedas" />
-					<CardServico link="/servicos/conversor-unidades" titulo="Conversor de Unidades" />
 					<CardServico link="/servicos/conversor-json" titulo="Conversor de dados para Json" />
 					<CardServico link="/servicos/inverter-texto" titulo="Inverter Texto" />
-					<CardServico link="/servicos/validador-cnpj" titulo="Validador de CNPJ" />
+					<CardServico link="/servicos/validador-rg" titulo="Validador de rg" />
 					<CardServico link="/servicos/validador-cpf" titulo="Validador de CPF" />
+					<CardServico link="/servicos/timer" titulo="Timer" />
+					<CardServico link="/servicos/tradutor-binario" titulo="Tradutor e Decodificador Binário" />
+					<CardServico link="/servicos/remover-acentos" titulo="Remover Acentos" />
+					<CardServico link="/servicos/ordenador-alfabetico" titulo="Ordenador Alfabetico" />
+					<CardServico link="/servicos/contador-caracteres" titulo="Contador de Caracteres" />
+					<CardServico link="/servicos/corretor-ortografico" titulo="Corretor Ortografico" />
 				</div>
 			</div>
 		)

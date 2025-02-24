@@ -6,6 +6,7 @@ import { NavbarMenu } from "@/components/navmenu"
 import Footer from "@/components/footer"
 import Script from "next/script"
 import AdBanner from "@/components/adbanner"
+import { Toaster } from 'sonner'
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -36,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
         {/* Google Analytics */}
         <Script
@@ -71,9 +72,10 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
       </head>
-      <body className={inter.className}>
+      <body suppressHydrationWarning className={inter.className}>
         <NavbarMenu />
         <main>{children}</main>
+        <Toaster richColors position="top-right" />
         <AdBanner />
         {/* Coloque o AdBannerAMP apenas em páginas AMP */}
         <Footer />

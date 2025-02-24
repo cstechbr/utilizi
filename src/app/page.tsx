@@ -30,6 +30,8 @@ export default function Home() {
           <CardServico link="/servicos/tradutor-binario" titulo="Tradutor e Decodificador Binário" />
           <CardServico link="/servicos/remover-acentos" titulo="Remover Acentos" />
           <CardServico link="/servicos/ordenador-alfabetico" titulo="Ordenador Alfabetico" />
+          <CardServico link="/servicos/contador-caracteres" titulo="Contador de Caracteres" />
+          <CardServico link="/servicos/corretor-ortografico" titulo="Corretor Ortografico" />
         </div>
       </main>
     </div>
