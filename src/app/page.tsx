@@ -18,7 +18,7 @@ export default function Home() {
           <CardServico link="/servicos/gerador-placa-veiculo" titulo="Gerador de placa de veículo" />
           <CardServico link="/servicos/gerador-titulo-eleitor" titulo="Gerador de titulo de eleitor" />
           <CardServico link="/servicos/gerador-cartao-credito" titulo="Gerador de cartão de crédito" />
-          <CardServico link="/servicos/gerador-gerador-senha" titulo="Gerador de senha" />
+          <CardServico link="/servicos/gerador-senha" titulo="Gerador de senha" />
           <CardServico link="/servicos/calculadora-imc" titulo="Calculadora de IMC" />
           <CardServico link="/servicos/calculadora-porcentagem" titulo="Calculadora de Porcentagem" />
           <CardServico link="/servicos/conversor-moeda" titulo="Conversor de Moedas" />
