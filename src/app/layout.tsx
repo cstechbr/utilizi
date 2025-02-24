@@ -42,9 +42,9 @@ return (
         <body className={inter.className}>
             <NavbarMenu />
             <main>{children}</main>
-            <Footer />
             <AdBanner />
             <AdBannerAMP />
+            <Footer />
         </body>
     </html>
     )

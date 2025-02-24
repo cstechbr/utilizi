@@ -1,9 +1,8 @@
-import AdBanner from "@/components/adbanner"
 import { CardServico } from "@/components/card-servico"
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-white">
       <main className="w-full">
         <div className="h-[250px] w-full flex flex-col justify-center items-center bg-green-200">
         <h1 className="text-4xl font-bold mb-4 text-black/60">Bem-vindo ao Utilizi</h1>
