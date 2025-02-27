@@ -23,6 +23,7 @@
 					<CardServico link="/servicos/calculadora-porcentagem" titulo="Calculadora de Porcentagem" />
 					<CardServico link="/servicos/conversor-moeda" titulo="Conversor de Moedas" />
 					<CardServico link="/servicos/conversor-json" titulo="Conversor de dados para Json" />
+					<CardServico link="/servicos/contador-dias" titulo="Contador de Dias" />
 					<CardServico link="/servicos/inverter-texto" titulo="Inverter Texto" />
 					<CardServico link="/servicos/validador-rg" titulo="Validador de rg" />
 					<CardServico link="/servicos/validador-cpf" titulo="Validador de CPF" />

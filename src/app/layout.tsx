@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   verification: {
     // Substitua pelo código de verificação fornecido pelo Google AdSense
-    google: "google-site-verification:9464140089",
+    google: "google-site-verification:f08c47fec0942fa0",
   },
 }
 
