@@ -26,9 +26,7 @@ export default function AdBanner() {
         data-ad-format="auto"
         data-full-width-responsive="true"
       />
-    <Script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-    </Script>
+    
     </div>
     
   )

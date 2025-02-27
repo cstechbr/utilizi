@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   verification: {
     // Substitua pelo código de verificação fornecido pelo Google AdSense
-    google: "google-site-verification:f08c47fec0942fa0",
+    google: "google-site-verification=f08c47fec0942fa0",
   },
 }
 
@@ -45,8 +45,8 @@ export default function RootLayout({
     <html lang="pt-BR" suppressHydrationWarning={true}>
       <head>
         {/* Google Analytics */}
-        <Script strategy="lazyOnload" src={`https://www.googletagmanager.com/gtag/js?id=G-ZKJLJY9BQW`} />
-        <Script id="google-analytics" strategy="lazyOnload">
+        <Script strategy="afterInteractive" src={`https://www.googletagmanager.com/gtag/js?id=G-ZKJLJY9BQW`} />
+        <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -55,16 +55,19 @@ export default function RootLayout({
           `}
         </Script>
 
-        <Script async strategy="lazyOnload" custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></Script>
+        <Script async strategy="afterInteractive" custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></Script>
 
         {/* Google AdSense */}
         <Script
           id="google-adsense"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3689459107369386"
           crossOrigin="anonymous"
         />
+        <Script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </Script>
       </head>
       <body suppressHydrationWarning className={inter.className}>
         <NavbarMenu />
