@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <main className="w-full">
-        <div className="h-[250px] w-full flex flex-col justify-center items-center bg-green-200">
+        <div className="h-[250px] w-full flex flex-col justify-center items-center bg-green-200 px-4">
         <h1 className="text-4xl font-bold mb-4 text-black/60">Bem-vindo ao Utilizi</h1>
         <p className="mb-4 text-black/60">Aqui você encontra várias ferramentas úteis para o seu dia a dia.</p>
         </div>
@@ -19,6 +19,7 @@ export default function Home() {
           <CardServico link="/servicos/gerador-titulo-eleitor" titulo="Gerador de titulo de eleitor" />
           <CardServico link="/servicos/gerador-cartao-credito" titulo="Gerador de cartão de crédito" />
           <CardServico link="/servicos/gerador-senha" titulo="Gerador de senha" />
+          <CardServico link="/servicos/gerador-cep" titulo="Gerador de CEP" />
           <CardServico link="/servicos/calculadora-imc" titulo="Calculadora de IMC" />
           <CardServico link="/servicos/calculadora-porcentagem" titulo="Calculadora de Porcentagem" />
           <CardServico link="/servicos/conversor-moeda" titulo="Conversor de Moedas" />

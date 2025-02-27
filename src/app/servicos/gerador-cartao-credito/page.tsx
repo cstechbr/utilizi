@@ -68,7 +68,7 @@ export default function GeradorCartaoCredito() {
 
   return (
     <div className="w-full min-h-screen bg-gray-100">
-      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 mb-3">
+      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 mb-3 px-4">
         <h1 className="text-3xl font-bold text-green-800 mb-1">Gerador de Número de Cartão de Crédito</h1>
         <p className="mb-4 text-green-700">Utilize para gerar cartões de crédito</p>
       </div>

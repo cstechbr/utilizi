@@ -52,7 +52,7 @@ export default function ValidadorCPF() {
 
   return (
     <div className="w-full min-h-screen">
-      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 mb-3">
+      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 mb-3 px-4">
       <h1 className="text-3xl font-bold text-green-400/80 mb-1">Validador de CPF</h1>
       <p className="mb-4 text-black/60">Digite um CPF e clique em Validar CPF para verificar se ele é válido ou falso.</p>
       </div>

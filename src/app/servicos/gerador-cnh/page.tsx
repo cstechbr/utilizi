@@ -36,7 +36,7 @@ export default function GeradorCNH() {
 
   return (
     <div className="w-full min-h-screen">
-      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 mb-3">
+      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 mb-3 px-4">
       <h1 className="text-3xl font-bold text-green-400/80 mb-1">Gerador de CNH</h1>
       <p className="mb-4 text-black/60">Aqui vocês pode gerar um CNH.</p>
       </div>

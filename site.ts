@@ -3,93 +3,93 @@ import type { MetadataRoute } from "next"
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://seu-site.com",
+      url: "https://utilizibr.com.br",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/lorem-ipsum",
+      url: "https://utilizibr.com.br/lorem-ipsum",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/gerador-cpf",
+      url: "https://utilizibr.com.br/gerador-cpf",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/gerador-rg",
+      url: "https://utilizibr.com.br/gerador-rg",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/gerador-cnpj",
+      url: "https://utilizibr.com.br/gerador-cnpj",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/conversor-moeda",
+      url: "https://utilizibr.com.br/conversor-moeda",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/inverter-texto",
+      url: "https://utilizibr.com.br/inverter-texto",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/converter-json",
+      url: "https://utilizibr.com.br/converter-json",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/calculadora-imc",
+      url: "https://utilizibr.com.br/calculadora-imc",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/calculadora-porcentagem",
+      url: "https://utilizibr.com.br/calculadora-porcentagem",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/validador-rg",
+      url: "https://utilizibr.com.br/validador-rg",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/validador-cpf",
+      url: "https://utilizibr.com.br/validador-cpf",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/gerador-senhas",
+      url: "https://utilizibr.com.br/gerador-senhas",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/gerador-cep",
+      url: "https://utilizibr.com.br/gerador-cep",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/gerador-cnh",
+      url: "https://utilizibr.com.br/gerador-cnh",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/gerador-numeros-aleatorios",
+      url: "https://utilizibr.com.br/gerador-numeros-aleatorios",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/gerador-titulo-eleitor",
+      url: "https://utilizibr.com.br/gerador-titulo-eleitor",
       lastModified: new Date(),
     },
     {
-      url: "https://seu-site.com/gerador-placa-veiculo",
+      url: "https://utilizibr.com.br/gerador-placa-veiculo",
       lastModified: new Date(),
     },
-    {
-      url: "https://seu-site.com/conversor-pdf-word",
-      lastModified: new Date(),
-    },
-    {
-      url: "https://seu-site.com/conversor-texto-html",
-      lastModified: new Date(),
-    },
-    {
-      url: "https://seu-site.com/baixador-youtube",
-      lastModified: new Date(),
-    },
-    {
-      url: "https://seu-site.com/encurtador-link",
-      lastModified: new Date(),
-    },
+    // {
+    //   url: "https://utilizibr.com.br/conversor-pdf-word",
+    //   lastModified: new Date(),
+    // },
+    // {
+    //   url: "https://utilizibr.com.br/conversor-texto-html",
+    //   lastModified: new Date(),
+    // },
+    // {
+    //   url: "https://utilizibr.com.br/baixador-youtube",
+    //   lastModified: new Date(),
+    // },
+    // {
+    //   url: "https://utilizibr.com.br/encurtador-link",
+    //   lastModified: new Date(),
+    // },
   ]
 }
 

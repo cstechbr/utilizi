@@ -1,35 +1,40 @@
 import type React from "react"
 import "./globals.css"
-import { Inter } from 'next/font/google'
-import { Metadata } from "next"
+import { Inter } from "next/font/google"
+import type { Metadata } from "next"
 import { NavbarMenu } from "@/components/navmenu"
 import Footer from "@/components/footer"
 import Script from "next/script"
 import AdBanner from "@/components/adbanner"
-import { Toaster } from 'sonner'
+import { Toaster } from "sonner"
+import { AdBannerAMP } from "@/components/adBannerAMP"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-    title: 'Utilizi Brasil',
-    description: 'Aqui você encontra várias ferramentas úteis para o seu dia a dia.',
-    keywords: 'lorem ipsum, gerador cpf, gerador rg, gerador cnpj',
-    // favicon: '/cs-favicon.ico',
-    icons: {
-        icon: {
-            url: '/cs-favicon.ico',
-            type: 'image/x-icon',
-        },
+  title: "Utilizi Brasil",
+  description: "Aqui você encontra várias ferramentas úteis para o seu dia a dia.",
+  keywords: "lorem ipsum, gerador cpf, gerador rg, gerador cnpj",
+  // favicon: '/cs-favicon.ico',
+  icons: {
+    icon: {
+      url: "/cs-favicon.ico",
+      type: "image/x-icon",
     },
-    openGraph: {
-        title: 'Utilizi',
-        description: 'Aqui você encontra várias ferramentas úteis para o seu dia a dia.',
-        url: 'https://www.utilizibr.com.br',
-        siteName: 'Utilizi Brasil',
-        locale: 'pt_BR',
-        type: 'website',
-    },
-    }
+  },
+  openGraph: {
+    title: "Utilizi",
+    description: "Aqui você encontra várias ferramentas úteis para o seu dia a dia.",
+    url: "https://www.utilizibr.com.br",
+    siteName: "Utilizi Brasil",
+    locale: "pt_BR",
+    type: "website",
+  },
+  verification: {
+    // Substitua pelo código de verificação fornecido pelo Google AdSense
+    google: "google-site-verification:9464140089",
+  },
+}
 
 export default function RootLayout({
   children,
@@ -37,17 +42,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" suppressHydrationWarning={true}>
       <head>
         {/* Google Analytics */}
-        <Script
-          strategy="afterInteractive"
-          src={`https://www.googletagmanager.com/gtag/js?id=G-ZKJLJY9BQW`}
-        />
-        <Script
-          id="google-analytics"
-          strategy="afterInteractive"
-        >
+        <Script strategy="lazyOnload" src={`https://www.googletagmanager.com/gtag/js?id=G-ZKJLJY9BQW`} />
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -56,34 +55,26 @@ export default function RootLayout({
           `}
         </Script>
 
+        <Script async strategy="lazyOnload" custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></Script>
+
         {/* Google AdSense */}
         <Script
+          id="google-adsense"
+          strategy="lazyOnload"
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3689459107369386"
           crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-
-        {/* AMP Auto Ads */}
-        <Script
-          async
-          custom-element="amp-auto-ads"
-          src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"
-          strategy="afterInteractive"
         />
       </head>
       <body suppressHydrationWarning className={inter.className}>
         <NavbarMenu />
-        <main>{children}</main>
+        <main suppressHydrationWarning>{children}</main>
         <Toaster richColors position="top-right" />
         <AdBanner />
-        {/* Coloque o AdBannerAMP apenas em páginas AMP */}
+        <AdBannerAMP />
         <Footer />
-        <amp-auto-ads 
-          type="adsense"
-          data-ad-client="ca-pub-3689459107369386"
-        />
       </body>
     </html>
   )
 }
+
