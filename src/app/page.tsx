@@ -24,6 +24,7 @@ export default function Home() {
           <CardServico link="/servicos/calculadora-porcentagem" titulo="Calculadora de Porcentagem" />
           <CardServico link="/servicos/conversor-moeda" titulo="Conversor de Moedas" />
           <CardServico link="/servicos/conversor-json" titulo="Conversor de dados para Json" />
+          <CardServico link="/servicos/conversor-pdf-word" titulo="Conversor de PDF para Word ou Word para PDF" />
           <CardServico link="/servicos/contador-dias" titulo="Contador de Dias" />
           <CardServico link="/servicos/inverter-texto" titulo="Inverter Texto" />
           <CardServico link="/servicos/validador-rg" titulo="Validador de rg" />

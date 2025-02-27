@@ -65,6 +65,7 @@ export default function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3689459107369386"
           crossOrigin="anonymous"
         />
+        <meta name="google-adsense-account" content="ca-pub-3689459107369386"/>
         <Script>
             (adsbygoogle = window.adsbygoogle || []).push({});
         </Script>
