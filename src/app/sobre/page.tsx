@@ -9,7 +9,7 @@ export default function Sobre() {
         </CardHeader>
         <CardContent className="space-y-4">
           <p>
-            Fundado em 2023, o Utilizi é uma plataforma online que oferece uma variedade de ferramentas gratuitas para
+            Fundado em 2025, o Utilizi é uma plataforma online que oferece uma variedade de ferramentas gratuitas para
             profissionais e estudantes de diversas áreas. Nossa missão é simplificar tarefas cotidianas e fornecer
             recursos úteis para aumentar a produtividade.
           </p>

@@ -14,11 +14,10 @@ const inter = Inter({ subsets: ["latin"] })
 export const metadata: Metadata = {
   title: "Utilizi Brasil",
   description: "Aqui você encontra várias ferramentas úteis para o seu dia a dia.",
-  keywords: "lorem ipsum, gerador cpf, gerador rg, gerador cnpj",
-  // favicon: '/cs-favicon.ico',
+  keywords: "Gerador de Lorem Ipsum, Gerador de RG, Gerador de CPF, Gerador de CNPJ, Gerador de CNH, Gerador de números aleatórios, Gerador de placa de veículo, Gerador de titulo de eleitor, Gerador de cartão de crédito, Gerador de senha, Gerador de CEP, Calculadora de IMC, Calculadora de Porcentagem, Conversor de Moedas, Conversor de dados para Json, Conversor de PDF para Word ou Word para PDF, Contador de Dias, Inverter Texto, Validador de RG, Validador de CPF, Timer, Tradutor e Decodificador Binário, Remover Acentos, Ordenador Alfabetico, Contador de Caracteres, Corretor Ortografico",
   icons: {
     icon: {
-      url: "/cs-favicon.ico",
+      url: "/favicon.ico",
       type: "image/x-icon",
     },
   },
