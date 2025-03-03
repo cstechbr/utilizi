@@ -12,9 +12,11 @@ import { AdBannerAMP } from "@/components/adBannerAMP"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Utilizi Brasil",
-  description: "Aqui você encontra várias ferramentas úteis para o seu dia a dia.",
-  keywords: "Gerador de Lorem Ipsum, Gerador de RG, Gerador de CPF, Gerador de CNPJ, Gerador de CNH, Gerador de números aleatórios, Gerador de placa de veículo, Gerador de titulo de eleitor, Gerador de cartão de crédito, Gerador de senha, Gerador de CEP, Calculadora de IMC, Calculadora de Porcentagem, Conversor de Moedas, Conversor de dados para Json, Conversor de PDF para Word ou Word para PDF, Contador de Dias, Inverter Texto, Validador de RG, Validador de CPF, Timer, Tradutor e Decodificador Binário, Remover Acentos, Ordenador Alfabetico, Contador de Caracteres, Corretor Ortografico",
+  title: "Utilizi Brasil - Ferramentas Úteis para o Seu Dia a Dia",
+  description:
+    "Utilizi Brasil oferece ferramentas gratuitas para facilitar seu dia a dia. Geradores, conversores, calculadoras e muito mais em um só lugar.",
+  keywords:
+    "Gerador de Lorem Ipsum, Gerador de RG, Gerador de CPF, Gerador de CNPJ, Gerador de CNH, Gerador de números aleatórios, Gerador de placa de veículo, Gerador de titulo de eleitor, Gerador de cartão de crédito, Gerador de senha, Gerador de CEP, Calculadora de IMC, Calculadora de Porcentagem, Conversor de Moedas, Conversor de dados para Json, Conversor de PDF para Word ou Word para PDF, Contador de Dias, Inverter Texto, Validador de RG, Validador de CPF, Timer, Tradutor e Decodificador Binário, Remover Acentos, Ordenador Alfabetico, Contador de Caracteres, Corretor Ortografico, Conversor de Unidades",
   icons: {
     icon: {
       url: "/favicon.ico",
@@ -22,16 +24,44 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Utilizi",
-    description: "Aqui você encontra várias ferramentas úteis para o seu dia a dia.",
+    title: "Utilizi Brasil - Ferramentas Úteis para o Seu Dia a Dia",
+    description:
+      "Utilizi Brasil oferece ferramentas gratuitas para facilitar seu dia a dia. Geradores, conversores, calculadoras e muito mais em um só lugar.",
     url: "https://www.utilizibr.com.br",
     siteName: "Utilizi Brasil",
     locale: "pt_BR",
     type: "website",
+    images: [
+      {
+        url: "https://utilizibr.com.br/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Utilizi Brasil",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Utilizi Brasil - Ferramentas Úteis para o Seu Dia a Dia",
+    description:
+      "Utilizi Brasil oferece ferramentas gratuitas para facilitar seu dia a dia. Geradores, conversores, calculadoras e muito mais em um só lugar.",
+    images: ["https://utilizibr.com.br/og-image.jpg"],
   },
   verification: {
-    // Substitua pelo código de verificação fornecido pelo Google AdSense
     google: "google-site-verification=f08c47fec0942fa0",
+  },
+  alternates: {
+    canonical: "https://www.utilizibr.com.br",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 }
 
@@ -54,7 +84,12 @@ export default function RootLayout({
           `}
         </Script>
 
-        <Script async strategy="afterInteractive" custom-element="amp-ad" src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"></Script>
+        <Script
+          async
+          strategy="afterInteractive"
+          custom-element="amp-ad"
+          src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"
+        ></Script>
 
         {/* Google AdSense */}
         <Script
@@ -64,14 +99,14 @@ export default function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3689459107369386"
           crossOrigin="anonymous"
         />
-        <meta name="google-adsense-account" content="ca-pub-3689459107369386"/>
-        <Script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </Script>
+        <meta name="google-adsense-account" content="ca-pub-3689459107369386" />
+        <Script>(adsbygoogle = window.adsbygoogle || []).push({});</Script>
       </head>
       <body suppressHydrationWarning className={inter.className}>
         <NavbarMenu />
-        <main suppressHydrationWarning>{children}</main>
+        <div className="pt-16">
+          <main suppressHydrationWarning>{children}</main>
+        </div>
         <Toaster richColors position="top-right" />
         <AdBanner />
         <AdBannerAMP />

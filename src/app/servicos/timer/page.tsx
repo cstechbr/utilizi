@@ -4,50 +4,90 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Play, Pause, RotateCcw } from "lucide-react"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Play, Pause, RotateCcw, Volume2, VolumeX } from "lucide-react"
 
 type TimerMode = {
   name: string
   time: number
+  description: string
+  category: "study" | "exercise" | "meditation" | "custom"
 }
 
-type TimerModes = {
-  [key: string]: TimerMode
-}
+const TIMER_MODES: TimerMode[] = [
+  // Estudo
+  { name: "Pomodoro", time: 25 * 60, description: "25 minutos de foco intenso", category: "study" },
+  { name: "Estudo Longo", time: 50 * 60, description: "50 minutos de estudo contínuo", category: "study" },
+  { name: "Pausa Curta", time: 5 * 60, description: "5 minutos de descanso", category: "study" },
+  { name: "Pausa Longa", time: 15 * 60, description: "15 minutos de descanso", category: "study" },
 
-const TIMER_MODES: TimerModes = {
-  custom: { name: "Personalizado", time: 0 },
-  pomodoro: { name: "Pomodoro", time: 25 * 60 },
-  shortBreak: { name: "Pausa Curta", time: 5 * 60 },
-  longBreak: { name: "Pausa Longa", time: 15 * 60 },
-  study: { name: "Estudo", time: 50 * 60 },
-  exercise: { name: "Exercício", time: 30 * 60 },
-}
+  // Exercícios
+  { name: "Aquecimento", time: 5 * 60, description: "Preparação para o treino", category: "exercise" },
+  { name: "HIIT", time: 30 * 60, description: "Treino intervalado de alta intensidade", category: "exercise" },
+  { name: "Cardio", time: 45 * 60, description: "Exercício cardiovascular", category: "exercise" },
+  { name: "Musculação", time: 60 * 60, description: "Treino de força", category: "exercise" },
+  { name: "Alongamento", time: 10 * 60, description: "Alongamento pós-treino", category: "exercise" },
+
+  // Meditação
+  { name: "Meditação Curta", time: 5 * 60, description: "Meditação rápida", category: "meditation" },
+  { name: "Meditação Média", time: 10 * 60, description: "Meditação intermediária", category: "meditation" },
+  { name: "Meditação Longa", time: 20 * 60, description: "Meditação profunda", category: "meditation" },
+
+  // Personalizado
+  { name: "Personalizado", time: 0, description: "Defina seu próprio tempo", category: "custom" },
+]
 
 export default function Timer() {
-  const [time, setTime] = useState(0)
+  const [activeTab, setActiveTab] = useState<"study" | "exercise" | "meditation" | "custom">("study")
+  const [selectedMode, setSelectedMode] = useState<TimerMode>(TIMER_MODES[0])
+  const [time, setTime] = useState(TIMER_MODES[0].time)
   const [isRunning, setIsRunning] = useState(false)
   const [inputMinutes, setInputMinutes] = useState("")
-  const [mode, setMode] = useState("custom")
+  const [soundEnabled, setSoundEnabled] = useState(true)
+  const [progress, setProgress] = useState(100)
 
   useEffect(() => {
     let interval: NodeJS.Timeout
 
     if (isRunning && time > 0) {
       interval = setInterval(() => {
-        setTime((prevTime) => prevTime - 1)
+        setTime((prevTime) => {
+          const newTime = prevTime - 1
+          setProgress((newTime / selectedMode.time) * 100)
+          return newTime
+        })
       }, 1000)
-    } else if (time === 0) {
+    } else if (time === 0 && isRunning) {
       setIsRunning(false)
+      if (soundEnabled) {
+        playAlarmSound()
+      }
     }
 
     return () => clearInterval(interval)
-  }, [isRunning, time])
+  }, [isRunning, time, selectedMode.time, soundEnabled])
+
+  const playAlarmSound = () => {
+    const audio = new Audio("/alarm.mp3") // Você precisa adicionar um arquivo de som
+    audio.play()
+  }
+
+  const selectMode = (mode: TimerMode) => {
+    setSelectedMode(mode)
+    if (mode.category === "custom") {
+      setTime(0)
+    } else {
+      setTime(mode.time)
+      setProgress(100)
+    }
+    setIsRunning(false)
+  }
 
   const startTimer = () => {
-    if (mode === "custom" && inputMinutes) {
-      setTime(Number.parseInt(inputMinutes) * 60)
+    if (activeTab === "custom" && inputMinutes) {
+      const customTime = Number.parseInt(inputMinutes) * 60
+      setTime(customTime)
+      setSelectedMode({ ...selectedMode, time: customTime })
       setInputMinutes("")
     }
     setIsRunning(true)
@@ -58,67 +98,112 @@ export default function Timer() {
   }
 
   const resetTimer = () => {
-    setTime(mode === "custom" ? 0 : TIMER_MODES[mode].time)
+    setTime(selectedMode.time)
+    setProgress(100)
     setIsRunning(false)
     setInputMinutes("")
   }
 
   const formatTime = (seconds: number) => {
-    const minutes = Math.floor(seconds / 60)
+    const hours = Math.floor(seconds / 3600)
+    const minutes = Math.floor((seconds % 3600) / 60)
     const remainingSeconds = seconds % 60
+
+    if (hours > 0) {
+      return `${hours}:${minutes.toString().padStart(2, "0")}:${remainingSeconds.toString().padStart(2, "0")}`
+    }
     return `${minutes.toString().padStart(2, "0")}:${remainingSeconds.toString().padStart(2, "0")}`
   }
 
-  const handleModeChange = (selectedMode: string) => {
-    setMode(selectedMode)
-    if (selectedMode !== "custom") {
-      setTime(TIMER_MODES[selectedMode].time)
-    } else {
-      setTime(0)
-    }
-    setIsRunning(false)
-  }
-
   return (
-    <div className="w-full min-h-screen bg-white">
-      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 mb-3 px-4">
-        <h1 className="text-3xl font-bold text-green-800 mb-1">Timer</h1>
-        <p className="mb-4 text-green-700">Controle seu tempo com diferentes modos de timer.</p>
+    <div className="w-full min-h-screen bg-gray-50">
+      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-gradient-to-r from-green-100 to-green-200 px-4">
+        <h1 className="text-4xl font-bold mb-2 text-green-800">Timer</h1>
+        <p className="text-green-700 text-center">Timer para estudo, exercícios e meditação</p>
       </div>
-      <div className="container mx-auto px-6 py-8">
-        <Card className="max-w-md mx-auto">
+
+      <div className="container mx-auto px-4 py-8">
+        <Card className="max-w-xl mx-auto">
           <CardHeader>
             <CardTitle className="text-center">Timer</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="text-6xl font-bold text-center">{formatTime(time)}</div>
+          <CardContent className="space-y-6">
+            <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as typeof activeTab)}>
+              <TabsList className="grid grid-cols-4 mb-6">
+                <TabsTrigger value="study">Estudo</TabsTrigger>
+                <TabsTrigger value="exercise">Exercício</TabsTrigger>
+                <TabsTrigger value="meditation">Meditação</TabsTrigger>
+                <TabsTrigger value="custom">Personalizado</TabsTrigger>
+              </TabsList>
 
-            <Select value={mode} onValueChange={handleModeChange}>
-              <SelectTrigger>
-                <SelectValue placeholder="Selecione o modo" />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.entries(TIMER_MODES).map(([key, value]) => (
-                  <SelectItem key={key} value={key}>
-                    {value.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              {["study", "exercise", "meditation"].map((category) => (
+                <TabsContent key={category} value={category} className="space-y-4">
+                  <div className="grid grid-cols-2 gap-2">
+                    {TIMER_MODES.filter((mode) => mode.category === category).map((mode) => (
+                      <Button
+                        key={mode.name}
+                        variant={selectedMode.name === mode.name ? "default" : "outline"}
+                        onClick={() => selectMode(mode)}
+                        className="h-auto py-4"
+                      >
+                        <div className="text-left">
+                          <div className="font-medium">{mode.name}</div>
+                          <div className="text-xs opacity-70">{mode.description}</div>
+                        </div>
+                      </Button>
+                    ))}
+                  </div>
+                </TabsContent>
+              ))}
 
-            {mode === "custom" && (
-              <Input
-                type="number"
-                placeholder="Minutos"
-                value={inputMinutes}
-                onChange={(e) => setInputMinutes(e.target.value)}
-                min="1"
-              />
-            )}
+              <TabsContent value="custom" className="space-y-4">
+                <div className="flex gap-2">
+                  <Input
+                    type="number"
+                    placeholder="Minutos"
+                    value={inputMinutes}
+                    onChange={(e) => setInputMinutes(e.target.value)}
+                    min="1"
+                  />
+                  <Button onClick={startTimer} disabled={!inputMinutes}>
+                    Iniciar
+                  </Button>
+                </div>
+              </TabsContent>
+            </Tabs>
+
+            {/* Timer Display */}
+            <div className="relative">
+              <div className="w-48 h-48 mx-auto relative">
+                <svg className="w-full h-full transform -rotate-90">
+                  <circle
+                    cx="96"
+                    cy="96"
+                    r="88"
+                    className="stroke-current text-gray-200"
+                    strokeWidth="12"
+                    fill="none"
+                  />
+                  <circle
+                    cx="96"
+                    cy="96"
+                    r="88"
+                    className="stroke-current text-green-500"
+                    strokeWidth="12"
+                    fill="none"
+                    strokeDasharray={553}
+                    strokeDashoffset={553 - (553 * progress) / 100}
+                  />
+                </svg>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-4xl font-bold">{formatTime(time)}</div>
+                </div>
+              </div>
+            </div>
 
             <div className="flex justify-center gap-2">
               {!isRunning ? (
-                <Button onClick={startTimer} disabled={isRunning || (mode === "custom" && !inputMinutes)}>
+                <Button onClick={startTimer} disabled={activeTab === "custom" && !inputMinutes}>
                   <Play className="w-4 h-4 mr-2" />
                   Iniciar
                 </Button>
@@ -128,10 +213,23 @@ export default function Timer() {
                   Pausar
                 </Button>
               )}
-              <Button onClick={resetTimer} variant="destructive">
+              <Button onClick={resetTimer} variant="outline">
                 <RotateCcw className="w-4 h-4 mr-2" />
                 Resetar
               </Button>
+              <Button
+                variant="outline"
+                onClick={() => setSoundEnabled(!soundEnabled)}
+                className="w-10 p-0"
+                title={soundEnabled ? "Desativar som" : "Ativar som"}
+              >
+                {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+              </Button>
+            </div>
+
+            {/* Timer Info */}
+            <div className="text-sm text-gray-500 text-center">
+              {selectedMode.category !== "custom" && <p>{selectedMode.description}</p>}
             </div>
           </CardContent>
         </Card>
