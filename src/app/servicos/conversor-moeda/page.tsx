@@ -70,17 +70,20 @@ export default function ConversorMoeda() {
   const [ultimaAtualizacao, setUltimaAtualizacao] = useState("")
   const [erro, setErro] = useState<string | null>(null)
   const [taxasCache, setTaxasCache] = useState<Record<string, number>>(() => {
-    // Tentar recuperar do localStorage
-    const cached = localStorage.getItem("taxas_cache")
-    if (cached) {
-      try {
-        const { taxas, timestamp } = JSON.parse(cached)
-        // Verificar se o cache tem menos de 24 horas
-        if (Date.now() - timestamp < 24 * 60 * 60 * 1000) {
-          return taxas
+    // Verificar se estamos no navegador antes de acessar localStorage
+    if (typeof window !== "undefined") {
+      // Tentar recuperar do localStorage
+      const cached = localStorage.getItem("taxas_cache")
+      if (cached) {
+        try {
+          const { taxas, timestamp } = JSON.parse(cached)
+          // Verificar se o cache tem menos de 24 horas
+          if (Date.now() - timestamp < 24 * 60 * 60 * 1000) {
+            return taxas
+          }
+        } catch (e) {
+          // Ignorar erro de parse
         }
-      } catch (e) {
-        // Ignorar erro de parse
       }
     }
     return {}
@@ -145,13 +148,15 @@ export default function ConversorMoeda() {
         if (data.result === "success") {
           setTaxas(data.conversion_rates)
           setTaxasCache(data.conversion_rates)
-          localStorage.setItem(
-            "taxas_cache",
-            JSON.stringify({
-              taxas: data.conversion_rates,
-              timestamp: Date.now(),
-            }),
-          )
+          if (typeof window !== "undefined") {
+            localStorage.setItem(
+              "taxas_cache",
+              JSON.stringify({
+                taxas: data.conversion_rates,
+                timestamp: Date.now(),
+              }),
+            )
+          }
           setUltimaAtualizacao(new Date().toLocaleString())
         } else {
           throw new Error("Falha ao obter taxas de câmbio")
