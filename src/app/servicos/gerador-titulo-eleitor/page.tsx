@@ -42,7 +42,6 @@ export default function GeradorTituloEleitor() {
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">
-        
         <button
           onClick={handleGerar}
           className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mb-4"
@@ -62,7 +61,7 @@ export default function GeradorTituloEleitor() {
             </CopyToClipboard>
           </div>
         )}
-		<Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>O que é o Título de Eleitor?</CardTitle>
           </CardHeader>

@@ -73,7 +73,7 @@ export default function GeradorNumerosAleatorios() {
             </div>
           )}
         </div>
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>Importância dos Números Aleatórios</CardTitle>
           </CardHeader>

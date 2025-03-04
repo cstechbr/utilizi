@@ -31,14 +31,16 @@ export default function GeradorCPF() {
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">
+        <h3>Clique no botão abaixo para gerar um CPF aleatório:</h3>
         <button
           onClick={handleGenerate}
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+          className="bg-blue-500 my-5 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
           Gerar CPF
         </button>
         {cpf && (
-          <div className="mt-4">
+          <div>
+            <h2 className="text-xl font-bold mb-2">CPF gerado:</h2>
             <p className="text-xl">{cpf}</p>
             <CopyToClipboard text={cpf}>
               <button className="mt-2 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
@@ -47,7 +49,7 @@ export default function GeradorCPF() {
             </CopyToClipboard>
           </div>
         )}
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>O que é CPF?</CardTitle>
           </CardHeader>

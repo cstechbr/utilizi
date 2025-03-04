@@ -20,7 +20,7 @@ export default function ConversorUnidadesPage() {
       />
       <div className="container mx-auto py-8 px-4">
         <ConversorUnidadesNovo />
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>Por que converter unidades é importante?</CardTitle>
           </CardHeader>

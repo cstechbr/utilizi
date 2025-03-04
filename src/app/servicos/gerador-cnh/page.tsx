@@ -44,9 +44,10 @@ export default function GeradorCNH() {
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">
+        <h3>Clique no botão abaixo para gerar uma CNH aleatória:</h3>
         <button
           onClick={handleGerar}
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mb-4"
+          className="bg-blue-500 my-5 text-white px-4 py-2 rounded hover:bg-blue-600 mb-4"
         >
           Gerar CNH
         </button>
@@ -61,7 +62,7 @@ export default function GeradorCNH() {
             </CopyToClipboard>
           </div>
         )}
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>O que é CNH?</CardTitle>
           </CardHeader>

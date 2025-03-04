@@ -132,7 +132,7 @@ export default function ContadorDias() {
             )}
           </CardContent>
         </Card>
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>Por que contar dias é útil?</CardTitle>
           </CardHeader>

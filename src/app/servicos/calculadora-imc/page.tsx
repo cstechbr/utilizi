@@ -152,7 +152,7 @@ export default function CalculadoraIMC() {
             </div>
           )}
         </div>
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>O que é o IMC?</CardTitle>
           </CardHeader>

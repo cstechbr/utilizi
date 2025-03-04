@@ -63,7 +63,7 @@ export default function CalculadoraPorcentagem() {
           </button>
           {resultado && <p className="text-xl font-bold">{resultado}</p>}
         </div>
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>O que são porcentagens?</CardTitle>
           </CardHeader>

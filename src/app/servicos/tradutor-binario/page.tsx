@@ -72,7 +72,7 @@ export default function TradutorBinario() {
             )}
           </CardContent>
         </Card>
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>O que é código binário?</CardTitle>
           </CardHeader>

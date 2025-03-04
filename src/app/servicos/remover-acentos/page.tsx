@@ -56,7 +56,7 @@ export default function RemoverAcentos() {
             )}
           </CardContent>
         </Card>
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>Por que remover acentos?</CardTitle>
           </CardHeader>

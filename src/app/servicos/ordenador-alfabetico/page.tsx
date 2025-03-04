@@ -127,7 +127,7 @@ export default function OrdenadorAlfabetico() {
             )}
           </CardContent>
         </Card>
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>Por que usar um Ordenador Alfabético?</CardTitle>
           </CardHeader>

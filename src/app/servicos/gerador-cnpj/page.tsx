@@ -34,14 +34,16 @@ export default function GeradorCNPJ() {
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">
+        <h3>Clique no botão abaixo para gerar um CNPJ aleatório:</h3>
         <button
           onClick={handleGenerate}
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+          className="bg-blue-500 my-5 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
           Gerar CNPJ
         </button>
         {cnpj && (
-          <div className="mt-4">
+          <div>
+            <h2 className="text-xl font-bold mb-2">CNPJ gerado:</h2>
             <p className="text-xl">{cnpj}</p>
             <CopyToClipboard text={cnpj}>
               <button className="mt-2 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
@@ -50,7 +52,7 @@ export default function GeradorCNPJ() {
             </CopyToClipboard>
           </div>
         )}
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>O que é CNPJ?</CardTitle>
           </CardHeader>

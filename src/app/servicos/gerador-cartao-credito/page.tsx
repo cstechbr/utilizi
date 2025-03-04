@@ -155,7 +155,7 @@ export default function GeradorCartaoCredito() {
             )}
           </CardContent>
         </Card>
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>Sobre o Gerador de Cartão de Crédito</CardTitle>
           </CardHeader>

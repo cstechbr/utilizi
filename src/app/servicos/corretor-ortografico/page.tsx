@@ -168,7 +168,7 @@ export default function CorretorOrtografico() {
             )}
           </CardContent>
         </Card>
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>A importância da correção ortográfica</CardTitle>
           </CardHeader>

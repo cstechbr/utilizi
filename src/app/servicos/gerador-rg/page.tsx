@@ -30,14 +30,16 @@ export default function GeradorRG() {
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">
+        <h3>Clique no botão abaixo para gerar um RG aleatório:</h3>
         <button
           onClick={handleGenerate}
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+          className="bg-blue-500 my-5 text-white px-4 py-2 rounded hover:bg-blue-600"
         >
           Gerar RG
         </button>
         {rg && (
-          <div className="mt-4">
+          <div>
+            <h2 className="text-xl font-bold mb-2">RG gerado:</h2>
             <p className="text-xl">{rg}</p>
             <CopyToClipboard text={rg}>
               <button className="mt-2 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
@@ -46,7 +48,7 @@ export default function GeradorRG() {
             </CopyToClipboard>
           </div>
         )}
-        <Card className="mb-8">
+        <Card className="mt-3 mb-8">
           <CardHeader>
             <CardTitle>O que é RG?</CardTitle>
           </CardHeader>
