@@ -1,86 +1,96 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { motion } from "framer-motion"
-import { Check, X, Copy, AlertCircle, Car } from "lucide-react"
+import { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import { Check, X, Copy, AlertCircle, Car } from "lucide-react";
+import { PageHeader } from "@/components/header/page-header";
 
-type PlacaFormato = "mercosul" | "antiga" | null
+type PlacaFormato = "mercosul" | "antiga" | null;
 
 export default function ValidadorPlaca() {
-  const [placa, setPlaca] = useState("")
-  const [resultado, setResultado] = useState<"válido" | "inválido" | null>(null)
-  const [formato, setFormato] = useState<PlacaFormato>(null)
-  const [copiado, setCopiado] = useState(false)
+  const [placa, setPlaca] = useState("");
+  const [resultado, setResultado] = useState<"válido" | "inválido" | null>(
+    null
+  );
+  const [formato, setFormato] = useState<PlacaFormato>(null);
+  const [copiado, setCopiado] = useState(false);
 
   const formatarPlaca = (valor: string) => {
     // Remove caracteres especiais
-    const placaLimpa = valor.replace(/[^A-Za-z0-9]/g, "").toUpperCase()
+    const placaLimpa = valor.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
 
     if (placaLimpa.length <= 7) {
       // Detecta o formato
-      const isMercosul = /^[A-Z]{3}[0-9][A-Z][0-9]{2}$/.test(placaLimpa)
-      const isAntiga = /^[A-Z]{3}[0-9]{4}$/.test(placaLimpa)
+      const isMercosul = /^[A-Z]{3}[0-9][A-Z][0-9]{2}$/.test(placaLimpa);
+      const isAntiga = /^[A-Z]{3}[0-9]{4}$/.test(placaLimpa);
 
-      if (isMercosul) setFormato("mercosul")
-      else if (isAntiga) setFormato("antiga")
-      else setFormato(null)
+      if (isMercosul) setFormato("mercosul");
+      else if (isAntiga) setFormato("antiga");
+      else setFormato(null);
 
       // Aplica a máscara
-      return placaLimpa.replace(/^(.{3})(.{4})$/, "$1-$2")
+      return placaLimpa.replace(/^(.{3})(.{4})$/, "$1-$2");
     }
-    return placaLimpa.substring(0, 8)
-  }
+    return placaLimpa.substring(0, 8);
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const valorFormatado = formatarPlaca(e.target.value)
-    setPlaca(valorFormatado)
-  }
+    const valorFormatado = formatarPlaca(e.target.value);
+    setPlaca(valorFormatado);
+  };
 
   const validarPlaca = () => {
-    const placaLimpa = placa.replace(/[^A-Z0-9]/g, "")
+    const placaLimpa = placa.replace(/[^A-Z0-9]/g, "");
 
     // Validação placa Mercosul
-    const validaMercosul = /^[A-Z]{3}[0-9][A-Z][0-9]{2}$/.test(placaLimpa)
+    const validaMercosul = /^[A-Z]{3}[0-9][A-Z][0-9]{2}$/.test(placaLimpa);
 
     // Validação placa antiga
-    const validaAntiga = /^[A-Z]{3}[0-9]{4}$/.test(placaLimpa)
+    const validaAntiga = /^[A-Z]{3}[0-9]{4}$/.test(placaLimpa);
 
-    setResultado(validaMercosul || validaAntiga ? "válido" : "inválido")
-  }
+    setResultado(validaMercosul || validaAntiga ? "válido" : "inválido");
+  };
 
   const copiarPlaca = () => {
-    navigator.clipboard.writeText(placa)
-    setCopiado(true)
-    setTimeout(() => setCopiado(false), 2000)
-  }
+    navigator.clipboard.writeText(placa);
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 2000);
+  };
 
   const limparCampo = () => {
-    setPlaca("")
-    setResultado(null)
-    setFormato(null)
-  }
+    setPlaca("");
+    setResultado(null);
+    setFormato(null);
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-gradient-to-r from-green-100 to-green-200 px-4">
-        <h1 className="text-4xl font-bold mb-2 text-green-800">Validador de Placa de Veículo</h1>
-        <p className="text-green-700 text-center">Verifique a validade de placas no formato Mercosul ou antigo</p>
-      </div>
-
+      <PageHeader
+        title="Validador de Placa de Veículo"
+        description="Verifique a validade de placas no formato Mercosul ou antigo"
+        showBackButton={true}
+      />
       <div className="container mx-auto px-4 py-8">
-        <Card className="max-w-lg mx-auto">
+        <Card className="max-w-lg mx-auto mb-5">
           <CardHeader>
             <div className="flex items-center gap-2">
               <Car className="w-6 h-6 text-green-600" />
               <div>
                 <CardTitle>Validar Placa</CardTitle>
                 <CardDescription>
-                  Digite a placa para verificar se é válida. Suporta formato Mercosul e antigo.
+                  Digite a placa para verificar se é válida. Suporta formato
+                  Mercosul e antigo.
                 </CardDescription>
               </div>
             </div>
@@ -107,12 +117,17 @@ export default function ValidadorPlaca() {
 
             {formato && (
               <div className="text-sm text-green-600">
-                Formato detectado: {formato === "mercosul" ? "Mercosul" : "Antigo"}
+                Formato detectado:{" "}
+                {formato === "mercosul" ? "Mercosul" : "Antigo"}
               </div>
             )}
 
             <div className="flex gap-2">
-              <Button onClick={validarPlaca} className="flex-1" disabled={placa.length < 7}>
+              <Button
+                onClick={validarPlaca}
+                className="flex-1"
+                disabled={placa.length < 7}
+              >
                 Validar Placa
               </Button>
               <Button
@@ -140,27 +155,84 @@ export default function ValidadorPlaca() {
                 ) : (
                   <AlertCircle className="w-5 h-5 text-red-500" />
                 )}
-                <span className="font-medium">Placa {resultado === "válido" ? "válida" : "inválida"}</span>
+                <span className="font-medium">
+                  Placa {resultado === "válido" ? "válida" : "inválida"}
+                </span>
               </motion.div>
             )}
 
             <div className="text-sm text-gray-500 space-y-2">
               <p>
-                <strong>Como funciona:</strong> O validador verifica se a placa segue os padrões:
+                <strong>Como funciona:</strong> O validador verifica se a placa
+                segue os padrões:
               </p>
               <ul className="list-disc pl-5 space-y-1">
                 <li>Formato antigo: ABC-1234</li>
                 <li>Formato Mercosul: ABC1D23</li>
               </ul>
               <p>
-                <strong>Importante:</strong> Este validador apenas verifica se o formato da placa está correto. Não
-                consulta bases de dados oficiais.
+                <strong>Importante:</strong> Este validador apenas verifica se o
+                formato da placa está correto. Não consulta bases de dados
+                oficiais.
               </p>
             </div>
           </CardContent>
         </Card>
+        <Card className="mb-8">
+          <CardHeader>
+            <CardTitle>
+              A Importância da Validação de Placas de Veículos
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>Validar placas de veículos é fundamental em várias situações:</p>
+            <ul className="list-disc list-inside mt-4 space-y-2">
+              <li>Auxilia na identificação de veículos roubados ou clonados</li>
+              <li>
+                Facilita o controle de acesso em estacionamentos e pedágios
+              </li>
+              <li>
+                Melhora a precisão em sistemas de multas e fiscalização de
+                trânsito
+              </li>
+              <li>
+                Ajuda na verificação de informações em compra e venda de
+                veículos usados
+              </li>
+              <li>
+                Contribui para a segurança em locadoras de veículos e empresas
+                de transporte
+              </li>
+            </ul>
+          </CardContent>
+        </Card>
+        <Card className="mt-8">
+          <CardHeader>
+            <CardTitle>Entendendo os Formatos de Placas</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>
+              No Brasil, existem dois formatos principais de placas de veículos:
+            </p>
+            <ul className="list-disc list-inside mt-4 space-y-2">
+              <li>
+                Formato Antigo: ABC-1234 (três letras seguidas de quatro
+                números)
+              </li>
+              <li>
+                Formato Mercosul: ABC1D23 (três letras, um número, uma letra e
+                dois números)
+              </li>
+            </ul>
+            <p className="mt-4">
+              O formato Mercosul foi adotado para padronizar as placas entre os
+              países do Mercosul e dificultar falsificações. Este validador
+              verifica a conformidade com ambos os formatos, garantindo a
+              validade estrutural da placa.
+            </p>
+          </CardContent>
+        </Card>
       </div>
     </div>
-  )
+  );
 }
-

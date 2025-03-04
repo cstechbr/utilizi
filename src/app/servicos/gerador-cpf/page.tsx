@@ -1,44 +1,116 @@
-"use client"
-import { useState } from "react"
-import { CopyToClipboard } from "react-copy-to-clipboard"
+"use client";
+import { PageHeader } from "@/components/header/page-header";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useState } from "react";
+import { CopyToClipboard } from "react-copy-to-clipboard";
 
 function generateCPF() {
-  const num1 = Math.floor(Math.random() * 999) + 1
-  const num2 = Math.floor(Math.random() * 999) + 1
-  const num3 = Math.floor(Math.random() * 999) + 1
-  const dig1 = Math.floor(Math.random() * 9) + 1
-  const dig2 = Math.floor(Math.random() * 9) + 1
+  const num1 = Math.floor(Math.random() * 999) + 1;
+  const num2 = Math.floor(Math.random() * 999) + 1;
+  const num3 = Math.floor(Math.random() * 999) + 1;
+  const dig1 = Math.floor(Math.random() * 9) + 1;
+  const dig2 = Math.floor(Math.random() * 9) + 1;
 
-  return `${num1.toString().padStart(3, "0")}.${num2.toString().padStart(3, "0")}.${num3.toString().padStart(3, "0")}-${dig1}${dig2}`
+  return `${num1.toString().padStart(3, "0")}.${num2
+    .toString()
+    .padStart(3, "0")}.${num3.toString().padStart(3, "0")}-${dig1}${dig2}`;
 }
 
 export default function GeradorCPF() {
-  const [cpf, setCPF] = useState("")
+  const [cpf, setCPF] = useState("");
 
   const handleGenerate = () => {
-    setCPF(generateCPF())
-  }
+    setCPF(generateCPF());
+  };
 
   return (
     <div className="w-full min-h-screen">
-      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 mb-3 px-4">
-      <h1 className="text-3xl font-bold text-green-400/80 mb-1">Gerador de CPF</h1>
-      <p className="mb-4 text-black/60">Aqui vocês pode gerar um número de CPF.</p>
-      </div>
+      <PageHeader
+        title="Gerador de CPF"
+        description="Gerador de CPF"
+        showBackButton={true}
+      />
       <div className="container mx-auto px-6 py-8">
-      <button onClick={handleGenerate} className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-        Gerar CPF
-      </button>
-      {cpf && (
-        <div className="mt-4">
-          <p className="text-xl">{cpf}</p>
-          <CopyToClipboard text={cpf}>
-            <button className="mt-2 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Copiar CPF</button>
-          </CopyToClipboard>
-        </div>
-      )}
+        <button
+          onClick={handleGenerate}
+          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+        >
+          Gerar CPF
+        </button>
+        {cpf && (
+          <div className="mt-4">
+            <p className="text-xl">{cpf}</p>
+            <CopyToClipboard text={cpf}>
+              <button className="mt-2 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+                Copiar CPF
+              </button>
+            </CopyToClipboard>
+          </div>
+        )}
+        <Card className="mb-8">
+          <CardHeader>
+            <CardTitle>O que é CPF?</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>
+              O Cadastro de Pessoas Físicas (CPF) é um número único atribuído
+              pela Receita Federal brasileira para identificar os contribuintes.
+              É um documento essencial para diversas atividades no Brasil, desde
+              abrir uma conta bancária até se matricular em uma universidade.
+            </p>
+            <h3 className="text-lg font-semibold mt-4">
+              Importância do Gerador de CPF
+            </h3>
+            <ul className="list-disc list-inside mt-2">
+              <li>
+                Desenvolvimento de software: Crucial para testar sistemas que
+                processam dados pessoais.
+              </li>
+              <li>
+                Design de interfaces: Permite criar exemplos realistas em
+                mockups e protótipos.
+              </li>
+              <li>
+                Testes de segurança: Ajuda a verificar a robustez de sistemas
+                contra entradas fraudulentas.
+              </li>
+              <li>
+                Treinamento: Útil em simulações e exercícios envolvendo dados de
+                identificação.
+              </li>
+            </ul>
+            <p className="mt-4 text-sm text-gray-600">
+              Atenção: Os números gerados são apenas para fins de teste e não
+              correspondem a pessoas reais.
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="mt-8">
+          <CardHeader>
+            <CardTitle>Como funciona o gerador de CPF?</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>
+              O gerador de CPF cria números que seguem a estrutura oficial de um
+              CPF brasileiro:
+            </p>
+            <ul className="list-disc list-inside mt-2">
+              <li>11 dígitos no total</li>
+              <li>Os primeiros 9 dígitos são gerados aleatoriamente</li>
+              <li>
+                Os últimos 2 dígitos são calculados como dígitos verificadores
+              </li>
+            </ul>
+            <p className="mt-4">
+              Embora os números gerados não pertençam a indivíduos reais, eles
+              passam em todos os algoritmos de validação de CPF. Isso torna esta
+              ferramenta extremamente útil para desenvolvedores, designers e
+              profissionais de TI que precisam trabalhar com dados pessoais em
+              seus projetos, sem o risco de expor informações de pessoas reais.
+            </p>
+          </CardContent>
+        </Card>
       </div>
     </div>
-  )
+  );
 }
-

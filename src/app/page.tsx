@@ -1,12 +1,9 @@
 "use client"
 
 import { CardServico } from "@/components/card-servico"
-import { BackgroundBoxes } from "@/components/ui/background-boxes"
-import { BackgroundBeams } from "@/components/ui/background-beams"
 import { SearchBar } from "@/components/ui/search-bar"
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
-import { DiagonalGridPattern } from "@/components/ui/diagonal-grid-pattern"
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -16,37 +13,38 @@ export default function Home() {
     setMounted(true)
   }, [])
 
+  // Lista de serviços com status de implementação
   const servicos = [
-    { link: "/servicos/lorem-ipsum", titulo: "Gerador de Lorem Ipsum" },
-    { link: "/servicos/gerador-rg", titulo: "Gerador de RG" },
-    { link: "/servicos/gerador-cpf", titulo: "Gerador de CPF" },
-    { link: "/servicos/gerador-cnpj", titulo: "Gerador de CNPJ" },
-    { link: "/servicos/gerador-cnh", titulo: "Gerador de CNH" },
-    { link: "/servicos/gerador-numeros-aleatorios", titulo: "Gerador de números aleatórios" },
-    { link: "/servicos/gerador-placa-veiculo", titulo: "Gerador de placa de veículo" },
-    { link: "/servicos/gerador-titulo-eleitor", titulo: "Gerador de titulo de eleitor" },
-    { link: "/servicos/gerador-cartao-credito", titulo: "Gerador de cartão de crédito" },
-    { link: "/servicos/gerador-senha", titulo: "Gerador de senha" },
-    { link: "/servicos/gerador-cep", titulo: "Gerador de CEP" },
-    { link: "/servicos/calculadora-imc", titulo: "Calculadora de IMC" },
-    { link: "/servicos/calculadora-porcentagem", titulo: "Calculadora de Porcentagem" },
-    { link: "/servicos/conversor-moeda", titulo: "Conversor de Moedas" },
-    { link: "/servicos/conversor-json", titulo: "Conversor de dados para Json" },
-    { link: "/servicos/conversor-unidades", titulo: "Conversor de Unidades" },
-    { link: "/servicos/contador-dias", titulo: "Contador de Dias" },
-    { link: "/servicos/inverter-texto", titulo: "Inverter Texto" },
-    { link: "/servicos/validador-rg", titulo: "Validador de RG" },
-    { link: "/servicos/validador-cpf", titulo: "Validador de CPF" },
-    { link:"/servicos/validador-cnh", titulo: "Validador de CNH" },
-    { link:"/servicos/validador-cnpj", titulo: "Validador de CNPJ" },
-    { link:"/servicos/validador-placa", titulo: "Validador de Placas Veiculares" },
-    { link:"/servicos/validador-titulo-eleitor", titulo: "Validador de Título de Eleitor" },
-    { link: "/servicos/timer", titulo: "Timer" },
-    { link: "/servicos/tradutor-binario", titulo: "Tradutor e Decodificador Binário" },
-    { link: "/servicos/remover-acentos", titulo: "Remover Acentos" },
-    { link: "/servicos/ordenador-alfabetico", titulo: "Ordenador Alfabético" },
-    { link: "/servicos/contador-caracteres", titulo: "Contador de Caracteres" },
-    { link: "/servicos/corretor-ortografico", titulo: "Corretor Ortográfico" },
+    { link: "/servicos/lorem-ipsum", titulo: "Gerador de Lorem Ipsum", implementado: true },
+    { link: "/servicos/gerador-rg", titulo: "Gerador de RG", implementado: true },
+    { link: "/servicos/gerador-cpf", titulo: "Gerador de CPF", implementado: true },
+    { link: "/servicos/gerador-cnpj", titulo: "Gerador de CNPJ", implementado: true },
+    { link: "/servicos/gerador-cnh", titulo: "Gerador de CNH", implementado: true },
+    { link: "/servicos/gerador-numeros-aleatorios", titulo: "Gerador de números aleatórios", implementado: true },
+    { link: "/servicos/gerador-placa-veiculo", titulo: "Gerador de placa de veículo", implementado: true },
+    { link: "/servicos/gerador-titulo-eleitor", titulo: "Gerador de titulo de eleitor", implementado: true },
+    { link: "/servicos/gerador-cartao-credito", titulo: "Gerador de cartão de crédito", implementado: true },
+    { link: "/servicos/gerador-senha", titulo: "Gerador de senha", implementado: true },
+    { link: "/servicos/gerador-cep", titulo: "Gerador de CEP", implementado: true },
+    { link: "/servicos/calculadora-imc", titulo: "Calculadora de IMC", implementado: true },
+    { link: "/servicos/calculadora-porcentagem", titulo: "Calculadora de Porcentagem", implementado: true },
+    { link: "/servicos/conversor-moeda", titulo: "Conversor de Moedas", implementado: true },
+    { link: "/servicos/conversor-json", titulo: "Conversor de dados para Json", implementado: true },
+    { link: "/servicos/conversor-unidades", titulo: "Conversor de Unidades", implementado: true },
+    { link: "/servicos/contador-dias", titulo: "Contador de Dias", implementado: true },
+    { link: "/servicos/inverter-texto", titulo: "Inverter Texto", implementado: true },
+    { link: "/servicos/validador-rg", titulo: "Validador de RG", implementado: true },
+    { link: "/servicos/validador-cpf", titulo: "Validador de CPF", implementado: true },
+    { link: "/servicos/validador-cnh", titulo: "Validador de CNH", implementado: true },
+    { link: "/servicos/validador-cnpj", titulo: "Validador de CNPJ", implementado: true },
+    { link: "/servicos/validador-placa", titulo: "Validador de Placas Veiculares", implementado: true },
+    { link: "/servicos/validador-titulo-eleitor", titulo: "Validador de Título de Eleitor", implementado: true },
+    { link: "/servicos/timer", titulo: "Timer", implementado: true },
+    { link: "/servicos/tradutor-binario", titulo: "Tradutor e Decodificador Binário", implementado: true },
+    { link: "/servicos/remover-acentos", titulo: "Remover Acentos", implementado: true },
+    { link: "/servicos/ordenador-alfabetico", titulo: "Ordenador Alfabético", implementado: true },
+    { link: "/servicos/contador-caracteres", titulo: "Contador de Caracteres", implementado: true },
+    { link: "/servicos/corretor-ortografico", titulo: "Corretor Ortográfico", implementado: false },
   ]
 
   const filteredServicos = searchQuery
@@ -65,9 +63,6 @@ export default function Home() {
           {mounted && (
             <>
               <div className="absolute inset-0 bg-gradient-to-b from-green-100 to-green-200 z-0"></div>
-              {/* <BackgroundBoxes className="absolute inset-0 z-10 opacity-40" /> */}
-              {/* <BackgroundBeams className="absolute inset-0 z-20 opacity-50" /> */}
-              {/* <DiagonalGridPattern className="absolute inset-0 z-10 opacity-40" /> */}
             </>
           )}
 
@@ -78,8 +73,8 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-black/80">Bem-vindo ao Utilizi BR</h1>
-            <p className="mb-6 text-lg text-black/70 max-w-2xl">
+            <h1 className="text-xl md:text-5xl font-bold mb-4 text-black/80">Bem-vindo ao Utilizi BR</h1>
+            <p className="mb-6 text-sm md:text-lg text-black/70 max-w-2xl">
               Aqui você encontra várias ferramentas úteis para o seu dia a dia. Soluções práticas para facilitar sua
               vida pessoal e profissional.
             </p>
@@ -90,7 +85,12 @@ export default function Home() {
         <div className="container mx-auto py-8">
           <div className="flex h-full w-full flex-wrap gap-4 p-2 justify-center items-center my-4">
             {filteredServicos.map((servico) => (
-              <CardServico key={servico.link} link={servico.link} titulo={servico.titulo} />
+              <CardServico
+                key={servico.link}
+                link={servico.link}
+                titulo={servico.titulo}
+                implementado={servico.implementado}
+              />
             ))}
           </div>
         </div>

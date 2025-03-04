@@ -1,15 +1,15 @@
-import type React from "react"
-import "./globals.css"
-import { Inter } from "next/font/google"
-import type { Metadata } from "next"
-import { NavbarMenu } from "@/components/navmenu"
-import Footer from "@/components/footer"
-import Script from "next/script"
-import AdBanner from "@/components/adbanner"
-import { Toaster } from "sonner"
-import { AdBannerAMP } from "@/components/adBannerAMP"
+import type React from "react";
+import "./globals.css";
+import { Inter } from "next/font/google";
+import type { Metadata } from "next";
+import { NavbarMenu } from "@/components/navmenu";
+import Footer from "@/components/footer";
+import Script from "next/script";
+import AdBanner from "@/components/adbanner";
+import { Toaster } from "sonner";
+import { AdBannerAMP } from "@/components/adBannerAMP";
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Utilizi Brasil - Ferramentas Úteis para o Seu Dia a Dia",
@@ -63,18 +63,21 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning={true}>
       <head>
         {/* Google Analytics */}
-        <Script strategy="afterInteractive" src={`https://www.googletagmanager.com/gtag/js?id=G-ZKJLJY9BQW`} />
+        <Script
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=G-ZKJLJY9BQW`}
+        />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
@@ -113,6 +116,5 @@ export default function RootLayout({
         <Footer />
       </body>
     </html>
-  )
+  );
 }
-

@@ -1,13 +1,15 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { IMaskInput } from "react-imask"
+import { PageHeader } from "@/components/header/page-header";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useState } from "react";
+import { IMaskInput } from "react-imask";
 
 interface IMCCategory {
-  range: [number, number]
-  label: string
-  description: string
-  color: string
+  range: [number, number];
+  label: string;
+  description: string;
+  color: string;
 }
 
 const imcCategories: IMCCategory[] = [
@@ -53,89 +55,147 @@ const imcCategories: IMCCategory[] = [
       "Aqui o sinal é vermelho, com forte probabilidade de já existirem doenças muito graves associadas. O tratamento deve ser ainda mais urgente.",
     color: "text-red-700",
   },
-]
+];
 
 export default function CalculadoraIMC() {
-  const [tipo, setTipo] = useState("adulto")
-  const [sexo, setSexo] = useState("homem")
-  const [peso, setPeso] = useState("")
-  const [altura, setAltura] = useState("")
-  const [resultado, setResultado] = useState<number | null>(null)
-  const [categoria, setCategoria] = useState<IMCCategory | null>(null)
+  const [tipo, setTipo] = useState("adulto");
+  const [sexo, setSexo] = useState("homem");
+  const [peso, setPeso] = useState("");
+  const [altura, setAltura] = useState("");
+  const [resultado, setResultado] = useState<number | null>(null);
+  const [categoria, setCategoria] = useState<IMCCategory | null>(null);
 
   const calcularIMC = () => {
     if (peso && altura) {
-      const pesoNum = Number.parseFloat(peso)
-      const alturaNum = Number.parseFloat(altura.replace(",", "."))
-      const imc = pesoNum / (alturaNum * alturaNum)
-      setResultado(imc)
+      const pesoNum = Number.parseFloat(peso);
+      const alturaNum = Number.parseFloat(altura.replace(",", "."));
+      const imc = pesoNum / (alturaNum * alturaNum);
+      setResultado(imc);
 
-      const cat = imcCategories.find((c) => imc >= c.range[0] && imc <= c.range[1])
-      setCategoria(cat || null)
+      const cat = imcCategories.find(
+        (c) => imc >= c.range[0] && imc <= c.range[1]
+      );
+      setCategoria(cat || null);
     } else {
-      setResultado(null)
-      setCategoria(null)
+      setResultado(null);
+      setCategoria(null);
     }
-  }
+  };
 
   return (
     <div className="w-full min-h-screen">
-      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 mb-3 px-4">
-      <h1 className="text-3xl font-bold text-green-400/80 mb-1">Calculadora de IMC</h1>
-      <p className="mb-4 text-black/60">Aqui vocês pode calcular seu IMC.</p>
-      </div>
+      <PageHeader
+        title="Calculadora de IMC"
+        description="Aqui vocês pode calcular seu IMC."
+        showBackButton={true}
+      />
       <div className="container mx-auto px-6 py-8">
-      <div className="space-y-4">
-        <div>
-          <label className="block mb-2">Selecione:</label>
-          <select value={tipo} onChange={(e) => setTipo(e.target.value)} className="border rounded px-2 py-1">
-            <option value="crianca">Criança</option>
-            <option value="adulto">Adulto (Acima de 19 anos)</option>
-          </select>
-        </div>
-        <div>
-          <label className="block mb-2">Sexo:</label>
-          <select value={sexo} onChange={(e) => setSexo(e.target.value)} className="border rounded px-2 py-1">
-            <option value="homem">Homem</option>
-            <option value="mulher">Mulher</option>
-          </select>
-        </div>
-        <div>
-          <label className="block mb-2">Peso (kg):</label>
-          <input
-            type="number"
-            value={peso}
-            onChange={(e) => setPeso(e.target.value)}
-            className="border rounded px-2 py-1"
-          />
-        </div>
-        <div>
-          <label className="block mb-2">Altura (m):</label>
-          <IMaskInput
-            mask="0,00"
-            value={altura}
-            onAccept={(value) => setAltura(value)}
-            placeholder="1,70"
-            className="border rounded px-2 py-1"
-          />
-        </div>
-        <button onClick={calcularIMC} className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-          Calcular IMC
-        </button>
-        {resultado !== null && (
+        <div className="space-y-4">
           <div>
-            <p className="text-xl font-bold">Seu IMC é: {resultado.toFixed(2)}</p>
-            {categoria && (
-              <div className={`mt-4 p-4 border rounded ${categoria.color}`}>
-                <h2 className="text-lg font-bold">{categoria.label}</h2>
-                <p>{categoria.description}</p>
-              </div>
-            )}
+            <label className="block mb-2">Selecione:</label>
+            <select
+              value={tipo}
+              onChange={(e) => setTipo(e.target.value)}
+              className="border rounded px-2 py-1"
+            >
+              <option value="crianca">Criança</option>
+              <option value="adulto">Adulto (Acima de 19 anos)</option>
+            </select>
           </div>
-        )}
-      </div>
+          <div>
+            <label className="block mb-2">Sexo:</label>
+            <select
+              value={sexo}
+              onChange={(e) => setSexo(e.target.value)}
+              className="border rounded px-2 py-1"
+            >
+              <option value="homem">Homem</option>
+              <option value="mulher">Mulher</option>
+            </select>
+          </div>
+          <div>
+            <label className="block mb-2">Peso (kg):</label>
+            <input
+              type="number"
+              value={peso}
+              onChange={(e) => setPeso(e.target.value)}
+              className="border rounded px-2 py-1"
+            />
+          </div>
+          <div>
+            <label className="block mb-2">Altura (m):</label>
+            <IMaskInput
+              mask="0,00"
+              value={altura}
+              onAccept={(value) => setAltura(value)}
+              placeholder="1,70"
+              className="border rounded px-2 py-1"
+            />
+          </div>
+          <button
+            onClick={calcularIMC}
+            className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+          >
+            Calcular IMC
+          </button>
+          {resultado !== null && (
+            <div>
+              <p className="text-xl font-bold">
+                Seu IMC é: {resultado.toFixed(2)}
+              </p>
+              {categoria && (
+                <div className={`mt-4 p-4 border rounded ${categoria.color}`}>
+                  <h2 className="text-lg font-bold">{categoria.label}</h2>
+                  <p>{categoria.description}</p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
+        <Card className="mb-8">
+          <CardHeader>
+            <CardTitle>O que é o IMC?</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>
+              O Índice de Massa Corporal (IMC) é uma medida internacional usada
+              para calcular se uma pessoa está no peso ideal. Desenvolvido pelo
+              polímata Lambert Quételet no fim do século XIX, trata-se de um
+              método fácil e rápido para a avaliação do nível de gordura de cada
+              pessoa.
+            </p>
+            <p className="mt-4">
+              O IMC é determinado pela divisão da massa do indivíduo pelo
+              quadrado de sua altura, onde a massa está em quilogramas e a
+              altura está em metros.
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="mt-8">
+          <CardHeader>
+            <CardTitle>Importância do IMC</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>
+              O IMC é uma ferramenta valiosa para avaliar a composição corporal
+              e os riscos associados ao peso. No entanto, é importante lembrar
+              que o IMC tem limitações:
+            </p>
+            <ul className="list-disc list-inside mt-4 space-y-2">
+              <li>Não diferencia entre massa muscular e gordura</li>
+              <li>Não considera a distribuição da gordura corporal</li>
+              <li>
+                Pode não ser preciso para atletas, idosos ou pessoas com alta
+                massa muscular
+              </li>
+            </ul>
+            <p className="mt-4">
+              Por isso, o IMC deve ser usado em conjunto com outras medidas e
+              avaliações para uma compreensão completa da saúde de um indivíduo.
+            </p>
+          </CardContent>
+        </Card>
+      </div>
     </div>
-  )
+  );
 }
-

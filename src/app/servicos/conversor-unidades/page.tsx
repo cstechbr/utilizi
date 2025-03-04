@@ -1,4 +1,6 @@
-import { ConversorUnidadesNovo } from "@/components/conversor-unidades/conversor-unidades-novo"
+import { ConversorUnidadesNovo } from "@/components/conversor-unidades/conversor-unidades-novo";
+import { PageHeader } from "@/components/header/page-header";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata = {
   title: "Conversor de Unidades | Utilizi Brasil",
@@ -6,21 +8,78 @@ export const metadata = {
     "Converta entre diferentes unidades de medida para matemática, cozinha, engenharia, arquitetura e mais. Ferramenta completa e gratuita.",
   keywords:
     "conversor de unidades, conversor de medidas, converter cm para m, converter kg para g, converter litros para ml, conversor de temperatura, conversor de área, conversor para cozinha, conversor para engenharia",
-}
+};
 
 export default function ConversorUnidadesPage() {
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="h-[130px] w-full flex flex-col justify-center items-center bg-green-200 px-4">
-        <h1 className="text-4xl font-bold mb-4 text-black/60">Conversor de Unidades</h1>
-        <p className="mb-4 text-black/60">
-          Converta entre diferentes unidades de medida para diversas áreas profissionais
-        </p>
-      </div>
+      <PageHeader
+        title="Conversor de Unidades"
+        description="Conversor de Unidades"
+        showBackButton={true}
+      />
       <div className="container mx-auto py-8 px-4">
         <ConversorUnidadesNovo />
+        <Card className="mb-8">
+          <CardHeader>
+            <CardTitle>Por que converter unidades é importante?</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>
+              A conversão de unidades é uma habilidade essencial em muitas
+              áreas:
+            </p>
+            <ul className="list-disc list-inside mt-4 space-y-2">
+              <li>
+                Ciência e engenharia: para cálculos precisos e padronização de
+                medidas
+              </li>
+              <li>Culinária: para adaptar receitas de diferentes países</li>
+              <li>
+                Viagens: para entender medidas locais de distância, temperatura,
+                etc.
+              </li>
+              <li>
+                Comércio internacional: para converter entre diferentes sistemas
+                de medida
+              </li>
+              <li>
+                Saúde e fitness: para monitorar peso, altura e outras medidas
+                corporais
+              </li>
+            </ul>
+          </CardContent>
+        </Card>
+        <Card className="mt-8">
+          <CardHeader>
+            <CardTitle>Dicas para Uso Eficiente</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="list-disc list-inside space-y-2">
+              <li>
+                Familiarize-se com as unidades mais comuns em sua área de
+                interesse ou trabalho.
+              </li>
+              <li>
+                Pratique conversões mentais simples para unidades frequentemente
+                usadas.
+              </li>
+              <li>
+                Verifique sempre se as unidades são compatíveis antes de fazer
+                uma conversão.
+              </li>
+              <li>
+                Lembre-se de que algumas conversões (como temperatura) não são
+                lineares e requerem fórmulas específicas.
+              </li>
+              <li>
+                Use o conversor para verificar seus cálculos manuais e garantir
+                precisão.
+              </li>
+            </ul>
+          </CardContent>
+        </Card>
       </div>
     </div>
-  )
+  );
 }
-
