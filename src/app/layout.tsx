@@ -86,6 +86,10 @@ export default function RootLayout({
             gtag('config', 'G-ZKJLJY9BQW');
           `}
         </Script>
+        <Script
+          src="https://cdn.sendwebpush.com/sendwebpush/client_services/67e60ac3aa643.js"
+          async
+        ></Script>
 
         <Script
           async
