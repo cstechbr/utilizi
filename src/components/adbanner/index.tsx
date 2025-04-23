@@ -17,10 +17,10 @@ export default function AdBanner() {
   }, [])
 
   return (
-    <div className="w-full flex justify-center my-4">
+    <div className="w-full flex justify-center items-center my-4 bg-red-500">
       <ins
         className="adsbygoogle"
-        style={{ display: "block", width: "100%", height: "90px" }}
+        style={{ display: "flex", justifyContent:'center', width: "100%", height: "90px" }}
         data-ad-client="ca-pub-3689459107369386"
         data-ad-slot="6909562272"
         data-ad-format="auto"
