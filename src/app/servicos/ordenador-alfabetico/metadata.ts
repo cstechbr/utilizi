@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Ordenador Alfabético | Utilizi Brasil",
-  description: "Ordene textos e listas em ordem alfabética. Ferramenta gratuita com suporte a múltiplos idiomas.",
+  title: "Ordenador Alfabético | Utilizi BR",
+  description: "Ordene listas em ordem crescente ou decrescente, com opção de ignorar acentos. Cole itens separados por linha ou vírgula e gere a lista organizada.",
   keywords: [
     "ordenador alfabético",
     "ordem alfabética",
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     "organizar alfabeticamente",
   ],
   openGraph: {
-    title: "Ordenador Alfabético Online | Utilizi Brasil",
-    description: "Ordene textos e listas em ordem alfabética gratuitamente.",
+    title: "Ordenador Alfabético Online | Utilizi BR",
+    description: "Ordene listas em ordem crescente ou decrescente, com opção de ignorar acentos. Cole itens separados por linha ou vírgula e gere a lista organizada.",
     type: "website",
     locale: "pt_BR",
   },

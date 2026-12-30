@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Contador de Caracteres | Utilizi Brasil",
-  description: "Conte caracteres, palavras e linhas em textos. Ferramenta gratuita com estatísticas detalhadas.",
+  title: "Contador de Caracteres | Utilizi BR",
+  description: "Conte caracteres com e sem espaços, palavras, linhas, vogais e números. Cole um texto para conferir limites de conteúdo e acompanhar sua composição.",
   keywords: [
     "contador de caracteres",
     "contar palavras",
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
     "contador sem espaços",
   ],
   openGraph: {
-    title: "Contador de Caracteres Online | Utilizi Brasil",
-    description: "Conte caracteres, palavras e linhas em textos gratuitamente.",
+    title: "Contador de Caracteres Online | Utilizi BR",
+    description: "Conte caracteres com e sem espaços, palavras, linhas, vogais e números. Cole um texto para conferir limites de conteúdo e acompanhar sua composição.",
     type: "website",
     locale: "pt_BR",
   },

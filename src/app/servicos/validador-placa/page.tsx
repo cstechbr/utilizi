@@ -78,7 +78,7 @@ export default function ValidadorPlaca() {
     <div className="min-h-screen bg-gray-50">
       <PageHeader
         title="Validador de Placa de Veículo"
-        description="Verifique a validade de placas no formato Mercosul ou antigo"
+        description="Confere se uma placa segue o padrão antigo ou Mercosul, útil para formulários e sistemas de frota. Digite a placa e clique em Validar Placa."
         showBackButton={true}
       />
       <div className="container mx-auto px-4 py-8">

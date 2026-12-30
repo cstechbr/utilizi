@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Select } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -294,19 +293,27 @@ export function ConversorUnidades() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium">De:</label>
-                    <Select
+                    <select
                       value={unidadeDe}
-                      onValueChange={setUnidadeDe}
-                      options={categoria.unidades.map((u) => ({ value: u.id, label: u.nome }))}
-                    />
+                      onChange={(event) => setUnidadeDe(event.target.value)}
+                      className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm"
+                    >
+                      {categoria.unidades.map((unidade) => (
+                        <option key={unidade.id} value={unidade.id}>{unidade.nome}</option>
+                      ))}
+                    </select>
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Para:</label>
-                    <Select
+                    <select
                       value={unidadePara}
-                      onValueChange={setUnidadePara}
-                      options={categoria.unidades.map((u) => ({ value: u.id, label: u.nome }))}
-                    />
+                      onChange={(event) => setUnidadePara(event.target.value)}
+                      className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm"
+                    >
+                      {categoria.unidades.map((unidade) => (
+                        <option key={unidade.id} value={unidade.id}>{unidade.nome}</option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 

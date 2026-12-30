@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Serviços | Utilizi Brasil",
+  title: "Serviços | Utilizi BR",
   description:
     "Explore nossa coleção completa de ferramentas e serviços online gratuitos. Geradores, conversores, calculadoras e muito mais.",
   keywords: [
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "ferramentas web",
   ],
   openGraph: {
-    title: "Serviços e Ferramentas Online | Utilizi Brasil",
+    title: "Serviços e Ferramentas Online | Utilizi BR",
     description: "Explore nossa coleção de ferramentas online gratuitas.",
     type: "website",
     locale: "pt_BR",

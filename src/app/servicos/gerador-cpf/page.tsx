@@ -27,7 +27,7 @@ export default function GeradorCPF() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Gerador de CPF"
-        description="Gerador de CPF"
+        description="Cria CPFs de teste com dígitos verificadores para QA e protótipos de formulários. Clique em Gerar CPF e copie o valor; não corresponde a uma pessoa."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

@@ -22,7 +22,7 @@ export default function ContadorCaracteres() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Contador de Caracteres"
-        description="Aqui você pode contar o número de caracteres, palavras, espaços, linhas, vogais e números em um texto."
+        description="Conta caracteres, palavras, linhas, espaços, vogais e números para estudantes, redatores e equipes de conteúdo. Digite ou cole o texto para ver as contagens."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

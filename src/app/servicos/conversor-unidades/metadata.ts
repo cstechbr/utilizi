@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Conversor de Unidades | Utilizi Brasil",
-  description:
-    "Converta entre diferentes unidades de medida: comprimento, peso, volume, temperatura e mais. Ferramenta completa e gratuita.",
+  title: "Conversor de Unidades | Utilizi BR",
+  description: "Converta medidas entre unidades escolhendo categoria, unidade de origem e destino. Informe um valor para consultar a equivalência.",
   keywords: [
     "conversor de unidades",
     "conversor de medidas",
@@ -17,8 +16,8 @@ export const metadata: Metadata = {
     "calculadora de unidades",
   ],
   openGraph: {
-    title: "Conversor de Unidades Online | Utilizi Brasil",
-    description: "Converta facilmente entre diferentes unidades de medida com nossa ferramenta gratuita.",
+    title: "Conversor de Unidades Online | Utilizi BR",
+    description: "Converta medidas entre unidades escolhendo categoria, unidade de origem e destino. Informe um valor para consultar a equivalência.",
     type: "website",
     locale: "pt_BR",
   },

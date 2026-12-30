@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Gerador de Cartão de Crédito | Utilizi Brasil",
+  title: "Gerador de Cartão de Crédito | Utilizi BR",
   description:
-    "Gere números de cartão de crédito válidos para testes. Ferramenta gratuita para desenvolvedores e testes de software.",
+    "Gere dados fictícios de cartão para testar formulários de pagamento. Selecione uma bandeira e gere número, validade e CVV para ambiente de teste.",
   keywords: [
     "gerador de cartão de crédito",
     "números de cartão para teste",
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     "validador de cartão",
   ],
   openGraph: {
-    title: "Gerador de Cartão de Crédito para Testes | Utilizi Brasil",
-    description: "Gere números de cartão de crédito válidos para testes e desenvolvimento.",
+    title: "Gerador de Cartão de Crédito para Testes | Utilizi BR",
+    description: "Gere dados fictícios de cartão para testar formulários de pagamento. Selecione uma bandeira e gere número, validade e CVV para ambiente de teste.",
     type: "website",
     locale: "pt_BR",
   },

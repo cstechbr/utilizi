@@ -79,7 +79,7 @@ export default function GeradorCartaoCredito() {
     <div className="w-full min-h-screen bg-white">
       <PageHeader
         title="Gerador de Número de Cartão de Crédito"
-        description="Utilize para gerar cartões de crédito"
+        description="Monta dados fictícios de cartão para desenvolvedores testarem formulários de pagamento. Selecione a bandeira e clique em Gerar Cartão; não use em compras."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

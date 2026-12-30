@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Validador de CNPJ | Utilizi Brasil",
-  description:
-    "Verifique se um CNPJ é válido com nossa ferramenta gratuita. Validação automática seguindo as regras da Receita Federal.",
+  title: "Validador de CNPJ | Utilizi BR",
+  description: "Valide formato e dígitos verificadores de um CNPJ para testes. A ferramenta faz uma checagem matemática e não consulta dados cadastrais da empresa.",
   keywords: [
     "validador de CNPJ",
     "verificar CNPJ",
@@ -17,8 +16,8 @@ export const metadata: Metadata = {
     "Receita Federal",
   ],
   openGraph: {
-    title: "Validador de CNPJ Online | Utilizi Brasil",
-    description: "Verifique se um CNPJ é válido instantaneamente com nossa ferramenta gratuita.",
+    title: "Validador de CNPJ Online | Utilizi BR",
+    description: "Valide formato e dígitos verificadores de um CNPJ para testes. A ferramenta faz uma checagem matemática e não consulta dados cadastrais da empresa.",
     type: "website",
     locale: "pt_BR",
   },

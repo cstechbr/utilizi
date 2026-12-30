@@ -38,7 +38,7 @@ export default function GeradorTituloEleitor() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Gerador de Título de Eleitor"
-        description="Utilize para gerar títulos de eleitor"
+        description="Gera números fictícios no formato de título de eleitor para testar campos e protótipos. Clique em Gerar Título de Eleitor e copie o resultado; não é documento oficial."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

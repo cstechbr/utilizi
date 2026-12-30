@@ -35,7 +35,7 @@ export default function TradutorBinario() {
     <div className="w-full min-h-screen bg-white">
       <PageHeader
         title="Tradutor de Código Binário"
-        description="Aqui você pode codificar ou decodificar um texto em código binário."
+        description="Codifica texto em binário ou decodifica sequências binárias para estudantes e curiosos de computação. Escolha o modo, insira o conteúdo e clique em Converter."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

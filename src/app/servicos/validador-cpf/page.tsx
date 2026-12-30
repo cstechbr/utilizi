@@ -91,7 +91,7 @@ export default function ValidadorCPF() {
     <div className="min-h-screen bg-gray-50">
       <PageHeader
         title="Validador de CPF"
-        description="Verifique a validade de qualquer CPF com formatação automática"
+        description="Verifica formato e dígitos verificadores de um CPF para QA e testes de formulários. Digite o número e clique em Validar CPF para ver o resultado."
         showBackButton={true}
       />
       <div className="container mx-auto px-4 py-8">

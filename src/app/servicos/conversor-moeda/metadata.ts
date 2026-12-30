@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Conversor de Moedas | Utilizi Brasil",
-  description:
-    "Converta valores entre mais de 170 moedas mundiais com taxas atualizadas em tempo real. Ferramenta gratuita para conversão de moedas.",
+  title: "Conversor de Moedas | Utilizi BR",
+  description: "Converta valores entre moedas escolhendo origem, destino e quantia. Consulte uma estimativa de conversão para viagens e comparações de preço.",
   keywords: [
     "conversor de moedas",
     "câmbio",
@@ -24,9 +23,8 @@ export const metadata: Metadata = {
     "yuan chinês",
   ],
   openGraph: {
-    title: "Conversor de Moedas Online Grátis | Utilizi Brasil",
-    description:
-      "Converta valores entre mais de 170 moedas mundiais com taxas atualizadas em tempo real. Ferramenta gratuita e fácil de usar.",
+    title: "Conversor de Moedas Online Grátis | Utilizi BR",
+    description: "Converta valores entre moedas escolhendo origem, destino e quantia. Consulte uma estimativa de conversão para viagens e comparações de preço.",
     type: "website",
     locale: "pt_BR",
   },

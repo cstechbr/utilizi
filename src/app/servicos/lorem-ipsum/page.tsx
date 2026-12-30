@@ -135,7 +135,7 @@ export default function LoremIpsumPage() {
     <div>
       <PageHeader
         title="Gerador de Lorem Ipsum"
-        description="Gere textos Lorem Ipsum para usar como conteúdo de preenchimento em seus projetos."
+        description="Cria texto de preenchimento para designers e desenvolvedores testarem layouts. Defina parágrafos, palavras por parágrafo e opção HTML; depois clique em Gerar."
         showBackButton={true}
       />
       <ServiceTemplate

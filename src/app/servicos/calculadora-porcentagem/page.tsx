@@ -25,7 +25,7 @@ export default function CalculadoraPorcentagem() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Calculadora de Porcentagem"
-        description="Aqui vocês pode calcular a porcentagem de um valor."
+        description="Calcula quanto uma porcentagem representa de um valor, útil para estudantes, compras e orçamentos. Informe o valor e a porcentagem e clique em Calcular."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

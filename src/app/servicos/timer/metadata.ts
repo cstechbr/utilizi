@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Timer Online | Utilizi Brasil",
-  description: "Timer online com alarme para estudos, exercícios e meditação. Ferramenta gratuita com múltiplos modos.",
+  title: "Timer Online | Utilizi BR",
+  description: "Use contagem regressiva para estudo, treino e meditação. Escolha um modo predefinido ou informe minutos no modo personalizado e inicie.",
   keywords: [
     "timer online",
     "cronômetro",
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     "timer com som",
   ],
   openGraph: {
-    title: "Timer Online com Alarme | Utilizi Brasil",
-    description: "Use nosso timer online gratuito para estudos, exercícios e meditação.",
+    title: "Timer Online com Alarme | Utilizi BR",
+    description: "Use contagem regressiva para estudo, treino e meditação. Escolha um modo predefinido ou informe minutos no modo personalizado e inicie.",
     type: "website",
     locale: "pt_BR",
   },

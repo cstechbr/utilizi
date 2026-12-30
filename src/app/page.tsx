@@ -52,7 +52,7 @@ export default function Home() {
     },
     {
       link: "/servicos/gerador-titulo-eleitor",
-      titulo: "Gerador de titulo de eleitor",
+      titulo: "Gerador de título de eleitor",
       implementado: true,
     },
     {
@@ -87,7 +87,7 @@ export default function Home() {
     },
     {
       link: "/servicos/conversor-json",
-      titulo: "Conversor de dados para Json",
+      titulo: "Conversor de dados para JSON",
       implementado: true,
     },
     {
@@ -192,7 +192,7 @@ export default function Home() {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-xl md:text-5xl font-bold mb-4 text-black/80">
-              Bem-vindo ao Utilizi BR
+              Ferramentas online gratuitas para o dia a dia
             </h1>
             <p className="mb-6 text-sm md:text-lg text-black/70 max-w-2xl">
               Aqui você encontra várias ferramentas úteis para o seu dia a dia.

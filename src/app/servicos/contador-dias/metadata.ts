@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Contador de Dias | Utilizi Brasil",
-  description:
-    "Calcule a diferença entre datas, conte dias úteis e feriados. Ferramenta gratuita para planejamento e organização.",
+  title: "Contador de Dias | Utilizi BR",
+  description: "Conte quantos dias corridos separam duas datas. Escolha início e fim para calcular intervalos de prazos, eventos ou planejamento.",
   keywords: [
     "contador de dias",
     "calcular dias",
@@ -17,8 +16,8 @@ export const metadata: Metadata = {
     "calendário online",
   ],
   openGraph: {
-    title: "Contador de Dias Online | Utilizi Brasil",
-    description: "Calcule facilmente a diferença entre datas com nossa ferramenta gratuita.",
+    title: "Contador de Dias Online | Utilizi BR",
+    description: "Conte quantos dias corridos separam duas datas. Escolha início e fim para calcular intervalos de prazos, eventos ou planejamento.",
     type: "website",
     locale: "pt_BR",
   },

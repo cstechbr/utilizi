@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Gerador de CPF | Utilizi Brasil",
+  title: "Gerador de CPF | Utilizi BR",
   description:
-    "Gere CPFs válidos para testes e desenvolvimento de software. Ferramenta gratuita que gera CPFs seguindo as regras da Receita Federal.",
+    "Crie CPFs fictícios com dígitos verificadores para testar sistemas e formulários. Gere e copie um valor sem associá-lo a uma pessoa real.",
   keywords: [
     "gerador de CPF",
     "criar CPF",
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     "gerador CPF grátis",
   ],
   openGraph: {
-    title: "Gerador de CPF Online Grátis | Utilizi Brasil",
-    description: "Gere CPFs válidos instantaneamente para testes e desenvolvimento. Ferramenta gratuita e sem limites.",
+    title: "Gerador de CPF Online Grátis | Utilizi BR",
+    description: "Crie CPFs fictícios com dígitos verificadores para testar sistemas e formulários. Gere e copie um valor sem associá-lo a uma pessoa real.",
     type: "website",
     locale: "pt_BR",
   },

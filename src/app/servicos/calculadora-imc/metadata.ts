@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Calculadora de IMC | Utilizi Brasil",
-  description:
-    "Calcule seu Índice de Massa Corporal (IMC) e descubra sua faixa de peso ideal. Ferramenta gratuita com informações de saúde.",
+  title: "Calculadora de IMC | Utilizi BR",
+  description: "Calcule o IMC informando peso e altura e veja a faixa estimada. Use como referência inicial; o resultado não substitui avaliação profissional.",
   keywords: [
     "calculadora de IMC",
     "IMC online",
@@ -17,8 +16,8 @@ export const metadata: Metadata = {
     "IMC saúde",
   ],
   openGraph: {
-    title: "Calculadora de IMC Online Grátis | Utilizi Brasil",
-    description: "Calcule seu IMC e descubra sua faixa de peso ideal com nossa calculadora gratuita.",
+    title: "Calculadora de IMC Online Grátis | Utilizi BR",
+    description: "Calcule o IMC informando peso e altura e veja a faixa estimada. Use como referência inicial; o resultado não substitui avaliação profissional.",
     type: "website",
     locale: "pt_BR",
   },

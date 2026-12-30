@@ -191,7 +191,7 @@ export default function Timer() {
     <div className="w-full min-h-screen bg-gray-50">
       <PageHeader
         title="Timer"
-        description="Timer para estudo, exercícios e meditação"
+        description="Marca intervalos de foco, treino ou meditação com modos predefinidos e tempo personalizado. Escolha uma categoria e duração e pressione Iniciar."
         showBackButton={true}
       />
       <div className="container mx-auto px-4 py-8">

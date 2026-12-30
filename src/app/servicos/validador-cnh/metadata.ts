@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Validador de CNH | Utilizi Brasil",
-  description:
-    "Verifique se uma CNH é válida com nossa ferramenta gratuita. Validação automática seguindo as regras do DENATRAN.",
+  title: "Validador de CNH | Utilizi BR",
+  description: "Confira a estrutura e os dígitos de uma CNH para testes de cadastro. Informe o número e valide; a ferramenta não consulta registros oficiais.",
   keywords: [
     "validador de CNH",
     "verificar CNH",
@@ -17,8 +16,8 @@ export const metadata: Metadata = {
     "DENATRAN",
   ],
   openGraph: {
-    title: "Validador de CNH Online | Utilizi Brasil",
-    description: "Verifique se uma CNH é válida instantaneamente com nossa ferramenta gratuita.",
+    title: "Validador de CNH Online | Utilizi BR",
+    description: "Confira a estrutura e os dígitos de uma CNH para testes de cadastro. Informe o número e valide; a ferramenta não consulta registros oficiais.",
     type: "website",
     locale: "pt_BR",
   },

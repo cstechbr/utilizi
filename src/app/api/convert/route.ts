@@ -1,64 +1,66 @@
 import { NextResponse } from "next/server"
-import { createReadStream, createWriteStream } from "fs"
-import { exec } from "child_process"
+import { mkdtemp, readFile, rm, writeFile } from "fs/promises"
+import { execFile } from "child_process"
 import { promisify } from "util"
-import path from "path"
+import { tmpdir } from "os"
+import { extname, join } from "path"
 
-const execAsync = promisify(exec)
+const execFileAsync = promisify(execFile)
 
 export async function POST(request: Request) {
+  let temporaryDirectory: string | undefined
+
   try {
     const formData = await request.formData()
-    const file = formData.get("file") as File
-    const conversionType = formData.get("type") as string
+    const fileValue = formData.get("file")
+    const conversionType = formData.get("type")
 
-    if (!file) {
+    if (!(fileValue instanceof File)) {
       return NextResponse.json({ error: "Nenhum arquivo enviado" }, { status: 400 })
     }
 
-    // Criar nome único para o arquivo
-    const fileName = `${Date.now()}-${file.name}`
-    const inputPath = path.join(process.cwd(), "tmp", fileName)
-    const outputPath = path.join(process.cwd(), "tmp", `converted-${fileName}`)
+    const isPdfToWord = conversionType === "pdf-to-word"
+    const isWordToPdf = conversionType === "word-to-pdf"
 
-    // Salvar arquivo recebido
-    const bytes = await file.arrayBuffer()
-    const buffer = Buffer.from(bytes)
-    const writeStream = createWriteStream(inputPath)
-    writeStream.write(buffer)
-    writeStream.end()
-
-    // Converter arquivo usando LibreOffice (deve estar instalado no servidor)
-    if (conversionType === "pdf-to-word") {
-      await execAsync(`soffice --headless --convert-to docx "${inputPath}" --outdir "${path.dirname(outputPath)}"`)
-      const convertedFile = createReadStream(outputPath)
-
-      return new NextResponse(convertedFile, {
-        headers: {
-          "Content-Type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-          "Content-Disposition": `attachment; filename="converted.docx"`,
-        },
-      })
-    } else {
-      await execAsync(`soffice --headless --convert-to pdf "${inputPath}" --outdir "${path.dirname(outputPath)}"`)
-      const convertedFile = createReadStream(outputPath)
-
-      return new NextResponse(convertedFile, {
-        headers: {
-          "Content-Type": "application/pdf",
-          "Content-Disposition": `attachment; filename="converted.pdf"`,
-        },
-      })
+    if (!isPdfToWord && !isWordToPdf) {
+      return NextResponse.json({ error: "Tipo de conversão inválido" }, { status: 400 })
     }
+
+    const inputExtension = isPdfToWord ? ".pdf" : extname(fileValue.name).toLowerCase()
+    if (isWordToPdf && ![".doc", ".docx"].includes(inputExtension)) {
+      return NextResponse.json({ error: "Envie um arquivo Word .doc ou .docx" }, { status: 400 })
+    }
+
+    const outputExtension = isPdfToWord ? "docx" : "pdf"
+    const inputPath = join("", `input${inputExtension}`)
+    const outputPath = join("", `input.${outputExtension}`)
+    temporaryDirectory = await mkdtemp(join(tmpdir(), "utilizi-convert-"))
+    const temporaryInputPath = join(temporaryDirectory, inputPath)
+    const temporaryOutputPath = join(temporaryDirectory, outputPath)
+
+    await writeFile(temporaryInputPath, Buffer.from(await fileValue.arrayBuffer()), { flag: "wx" })
+    await execFileAsync("soffice", ["--headless", "--convert-to", outputExtension, temporaryInputPath, "--outdir", temporaryDirectory])
+    const convertedFile = await readFile(temporaryOutputPath)
+
+    return new NextResponse(new Uint8Array(convertedFile), {
+      headers: {
+        "Content-Type": isPdfToWord
+          ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          : "application/pdf",
+        "Content-Disposition": `attachment; filename="converted.${outputExtension}"`,
+      },
+    })
   } catch (error) {
     console.error("Erro na conversão:", error)
     return NextResponse.json({ error: "Erro ao converter arquivo" }, { status: 500 })
+  } finally {
+    if (temporaryDirectory) {
+      try {
+        await rm(temporaryDirectory, { recursive: true, force: true })
+      } catch (cleanupError) {
+        console.error("Erro ao remover arquivos temporários:", cleanupError)
+      }
+    }
   }
-}
-
-export const config = {
-  api: {
-    bodyParser: false,
-  },
 }
 

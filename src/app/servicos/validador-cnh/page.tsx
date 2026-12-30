@@ -87,7 +87,7 @@ export default function ValidadorCNH() {
     <div className="min-h-screen bg-gray-50">
       <PageHeader
         title="Validador de CNH"
-        description="Verifique a validade de qualquer CNH (Carteira Nacional de Habilitação)"
+        description="Verifica os dígitos de uma CNH para motoristas e equipes que testam cadastros. Informe o número e clique em Validar CNH; o resultado não consulta registros oficiais."
         showBackButton={true}
       />
       <div className="container mx-auto px-4 py-8">

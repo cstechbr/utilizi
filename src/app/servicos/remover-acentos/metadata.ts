@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Remover Acentos | Utilizi Brasil",
-  description: "Remova acentos e caracteres especiais de textos. Ferramenta gratuita para normalização de texto.",
+  title: "Remover Acentos | Utilizi BR",
+  description: "Remova acentos de textos para compatibilidade com sistemas e campos que exigem caracteres sem diacríticos. Cole o texto e gere uma versão limpa.",
   keywords: [
     "remover acentos",
     "tirar acentos",
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     "texto ASCII",
   ],
   openGraph: {
-    title: "Remover Acentos Online | Utilizi Brasil",
-    description: "Remova acentos e caracteres especiais de textos gratuitamente.",
+    title: "Remover Acentos Online | Utilizi BR",
+    description: "Remova acentos de textos para compatibilidade com sistemas e campos que exigem caracteres sem diacríticos. Cole o texto e gere uma versão limpa.",
     type: "website",
     locale: "pt_BR",
   },

@@ -26,7 +26,7 @@ export default function GeradorRG() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Gerador de RG"
-        description="Gerador de RG"
+        description="Gera números fictícios no formato de RG para desenvolvedores testarem cadastros e protótipos. Clique em Gerar RG e copie o resultado; não use como identidade real."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

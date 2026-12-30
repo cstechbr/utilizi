@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Conversor JSON | Utilizi Brasil",
-  description:
-    "Converta diferentes formatos de dados para JSON. Ferramenta online para desenvolvedores e analistas de dados.",
+  title: "Conversor JSON | Utilizi BR",
+  description: "Formate um objeto JavaScript como JSON para estudo e desenvolvimento. Cole dados de teste confiáveis, converta e copie a saída formatada.",
   keywords: [
     "conversor JSON",
     "converter para JSON",
@@ -17,8 +16,8 @@ export const metadata: Metadata = {
     "JSON parser",
   ],
   openGraph: {
-    title: "Conversor JSON Online | Utilizi Brasil",
-    description: "Converta e formate dados em JSON facilmente com nossa ferramenta online.",
+    title: "Conversor JSON Online | Utilizi BR",
+    description: "Formate um objeto JavaScript como JSON para estudo e desenvolvimento. Cole dados de teste confiáveis, converta e copie a saída formatada.",
     type: "website",
     locale: "pt_BR",
   },

@@ -55,6 +55,11 @@ export default function CorretorOrtografico() {
       });
 
       const data = await response.json();
+
+      if (!response.ok || !Array.isArray(data.matches)) {
+        throw new Error("Resposta inválida do serviço de correção.");
+      }
+
       setCorrecoes(data.matches);
 
       if (data.matches.length === 0) {
@@ -84,14 +89,14 @@ export default function CorretorOrtografico() {
     setTexto(novoTexto);
 
     // Remove a correção aplicada
-    setCorrecoes(correcoes.filter((c) => c.offset !== offset));
+    setCorrecoes([]);
   };
 
   return (
     <div className="w-full min-h-screen">
       <PageHeader
         title="Corretor Ortográfico"
-        description="Aqui vocês pode verificar e corrigir erros ortográficos em um texto."
+        description="Analisa textos em português do Brasil e sugere ajustes de ortografia e gramática. Cole até 30 mil caracteres, clique em Verificar Texto e escolha uma sugestão."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

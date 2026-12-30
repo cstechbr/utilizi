@@ -3,9 +3,8 @@ import { PageHeader } from "@/components/header/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata = {
-  title: "Conversor de Unidades | Utilizi Brasil",
-  description:
-    "Converta entre diferentes unidades de medida para matemática, cozinha, engenharia, arquitetura e mais. Ferramenta completa e gratuita.",
+  title: "Conversor de Unidades | Utilizi BR",
+  description: "Converta medidas entre unidades escolhendo categoria, unidade de origem e destino. Informe um valor para consultar a equivalência.",
   keywords:
     "conversor de unidades, conversor de medidas, converter cm para m, converter kg para g, converter litros para ml, conversor de temperatura, conversor de área, conversor para cozinha, conversor para engenharia",
 };
@@ -15,7 +14,7 @@ export default function ConversorUnidadesPage() {
     <div className="min-h-screen bg-gray-50">
       <PageHeader
         title="Conversor de Unidades"
-        description="Conversor de Unidades"
+        description="Converte medidas entre unidades para estudantes, profissionais e tarefas domésticas. Escolha a categoria e as unidades, informe o valor e veja a conversão."
         showBackButton={true}
       />
       <div className="container mx-auto py-8 px-4">

@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Sobre | Utilizi Brasil",
+  title: "Sobre | Utilizi BR",
   description:
-    "Conheça a Utilizi Brasil, plataforma que oferece ferramentas úteis e gratuitas para facilitar seu dia a dia.",
+    "Conheça a Utilizi BR, plataforma que oferece ferramentas úteis e gratuitas para facilitar seu dia a dia.",
   keywords: [
     "sobre Utilizi",
     "quem somos",
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     "sobre nós",
   ],
   openGraph: {
-    title: "Sobre a Utilizi Brasil | Ferramentas Online Gratuitas",
-    description: "Conheça a Utilizi Brasil e nossas ferramentas gratuitas.",
+    title: "Sobre a Utilizi BR | Ferramentas Online Gratuitas",
+    description: "Conheça a Utilizi BR e nossas ferramentas gratuitas.",
     type: "website",
     locale: "pt_BR",
   },

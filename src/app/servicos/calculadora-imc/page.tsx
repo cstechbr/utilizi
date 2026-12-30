@@ -86,7 +86,7 @@ export default function CalculadoraIMC() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Calculadora de IMC"
-        description="Aqui vocês pode calcular seu IMC."
+        description="Calcula o Índice de Massa Corporal a partir de peso e altura para adultos que buscam uma estimativa inicial. Informe as medidas e clique em Calcular IMC."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

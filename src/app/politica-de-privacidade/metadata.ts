@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Política de Privacidade | Utilizi Brasil",
-  description: "Política de privacidade da Utilizi Brasil. Saiba como protegemos seus dados e informações pessoais.",
+  title: "Política de Privacidade | Utilizi BR",
+  description: "Política de privacidade da Utilizi BR. Saiba como protegemos seus dados e informações pessoais.",
   keywords: [
     "política de privacidade",
     "privacidade",
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
     "cookies",
   ],
   openGraph: {
-    title: "Política de Privacidade | Utilizi Brasil",
-    description: "Saiba como a Utilizi Brasil protege seus dados e informações pessoais.",
+    title: "Política de Privacidade | Utilizi BR",
+    description: "Saiba como a Utilizi BR protege seus dados e informações pessoais.",
     type: "website",
     locale: "pt_BR",
   },

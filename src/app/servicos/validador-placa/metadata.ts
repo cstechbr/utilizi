@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Validador de Placa de Veículo | Utilizi Brasil",
-  description:
-    "Verifique se uma placa de veículo é válida com nossa ferramenta gratuita. Suporte para placas Mercosul e padrão antigo.",
+  title: "Validador de Placa de Veículo | Utilizi BR",
+  description: "Confira se uma placa digitada segue o padrão antigo ou Mercosul. Informe a combinação para testar campos de cadastro e sistemas de frota.",
   keywords: [
     "validador de placa",
     "verificar placa",
@@ -20,9 +19,8 @@ export const metadata: Metadata = {
     "placa de moto",
   ],
   openGraph: {
-    title: "Validador de Placa de Veículo Online Grátis | Utilizi Brasil",
-    description:
-      "Verifique se uma placa de veículo é válida instantaneamente. Suporte para placas Mercosul e padrão antigo.",
+    title: "Validador de Placa de Veículo Online Grátis | Utilizi BR",
+    description: "Confira se uma placa digitada segue o padrão antigo ou Mercosul. Informe a combinação para testar campos de cadastro e sistemas de frota.",
     type: "website",
     locale: "pt_BR",
   },

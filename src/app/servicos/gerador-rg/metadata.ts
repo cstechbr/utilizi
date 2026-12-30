@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Gerador de RG | Utilizi Brasil",
-  description: "Gere números de RG válidos para testes. Ferramenta gratuita que segue as regras da SSP.",
+  title: "Gerador de RG | Utilizi BR",
+  description: "Gere números fictícios no formato de RG para testar cadastros e protótipos. Clique em Gerar RG e copie o resultado; não representa uma identidade real.",
   keywords: [
     "gerador de RG",
     "RG válido",
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     "número de identidade",
   ],
   openGraph: {
-    title: "Gerador de RG Online | Utilizi Brasil",
-    description: "Gere números de RG válidos para testes e desenvolvimento.",
+    title: "Gerador de RG Online | Utilizi BR",
+    description: "Gere números fictícios no formato de RG para testar cadastros e protótipos. Clique em Gerar RG e copie o resultado; não representa uma identidade real.",
     type: "website",
     locale: "pt_BR",
   },

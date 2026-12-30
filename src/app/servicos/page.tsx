@@ -48,7 +48,7 @@ export default function Servicos() {
     },
     {
       link: "/servicos/gerador-titulo-eleitor",
-      titulo: "Gerador de titulo de eleitor",
+      titulo: "Gerador de título de eleitor",
       implementado: true,
     },
     {
@@ -83,7 +83,7 @@ export default function Servicos() {
     },
     {
       link: "/servicos/conversor-json",
-      titulo: "Conversor de dados para Json",
+      titulo: "Conversor de dados para JSON",
       implementado: true,
     },
     {

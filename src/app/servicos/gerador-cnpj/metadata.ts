@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Gerador de CNPJ | Utilizi Brasil",
+  title: "Gerador de CNPJ | Utilizi BR",
   description:
-    "Gere CNPJs válidos para testes e desenvolvimento de software. Ferramenta gratuita que gera CNPJs seguindo as regras da Receita Federal.",
+    "Gere CNPJs fictícios com dígitos verificadores para testar cadastros empresariais e integrações. Os números são destinados a ambientes de teste.",
   keywords: [
     "gerador de CNPJ",
     "criar CNPJ",
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     "gerador CNPJ grátis",
   ],
   openGraph: {
-    title: "Gerador de CNPJ Online Grátis | Utilizi Brasil",
+    title: "Gerador de CNPJ Online Grátis | Utilizi BR",
     description:
-      "Gere CNPJs válidos instantaneamente para testes e desenvolvimento. Ferramenta gratuita e sem limites.",
+      "Gere CNPJs fictícios com dígitos verificadores para testar cadastros empresariais e integrações. Os números são destinados a ambientes de teste.",
     type: "website",
     locale: "pt_BR",
   },

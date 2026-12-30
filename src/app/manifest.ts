@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Utilizi Brasil",
+    name: "Utilizi BR",
     short_name: "Utilizi BR",
     description: "Aqui você encontra várias ferramentas úteis para o seu dia a dia.",
     start_url: "/",

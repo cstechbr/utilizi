@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Corretor Ortográfico | Utilizi Brasil",
-  description:
-    "Corrija erros ortográficos e gramaticais em textos em português. Ferramenta gratuita para melhorar sua escrita.",
+  title: "Corretor Ortográfico | Utilizi BR",
+  description: "Revise ortografia e gramática em português do Brasil. Cole até 30 mil caracteres, verifique o texto e aplique as sugestões exibidas.",
   keywords: [
     "corretor ortográfico",
     "corretor português",
@@ -17,8 +16,8 @@ export const metadata: Metadata = {
     "verificador português",
   ],
   openGraph: {
-    title: "Corretor Ortográfico Online | Utilizi Brasil",
-    description: "Corrija erros ortográficos e gramaticais gratuitamente com nossa ferramenta.",
+    title: "Corretor Ortográfico Online | Utilizi BR",
+    description: "Revise ortografia e gramática em português do Brasil. Cole até 30 mil caracteres, verifique o texto e aplique as sugestões exibidas.",
     type: "website",
     locale: "pt_BR",
   },

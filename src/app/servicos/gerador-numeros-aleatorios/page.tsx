@@ -22,7 +22,7 @@ export default function GeradorNumerosAleatorios() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Gerador de Números Aleatórios"
-        description="Gerador de Números Aleatórios"
+        description="Sorteia números inteiros para professores, organizadores de sorteios e equipes de QA. Informe mínimo, máximo e quantidade; depois clique em Gerar Números."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

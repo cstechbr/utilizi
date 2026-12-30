@@ -40,7 +40,7 @@ export default function GeradorCNH() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Gerador de CNH"
-        description="Gerador de CNH"
+        description="Gera números fictícios no formato de CNH para testar validações em sistemas e protótipos. Clique em Gerar CNH e copie o resultado; não é um documento."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

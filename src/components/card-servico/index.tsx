@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { motion } from "framer-motion"
 
-export function CardServico({ link, titulo }: { link: string; titulo: string }) {
+export function CardServico({ link, titulo }: { link: string; titulo: string; implementado?: boolean }) {
   return (
     <Link href={link}>
       <motion.div
@@ -24,4 +24,4 @@ export function CardServico({ link, titulo }: { link: string; titulo: string }) 
 
 
 
-             
+

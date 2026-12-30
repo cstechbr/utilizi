@@ -76,120 +76,112 @@ export default function ConversorMoeda() {
   const [carregando, setCarregando] = useState(true);
   const [ultimaAtualizacao, setUltimaAtualizacao] = useState("");
   const [erro, setErro] = useState<string | null>(null);
-  const [taxasCache, setTaxasCache] = useState<Record<string, number>>(() => {
-    // Verificar se estamos no navegador antes de acessar localStorage
-    if (typeof window !== "undefined") {
-      // Tentar recuperar do localStorage
-      const cached = localStorage.getItem("taxas_cache");
-      if (cached) {
-        try {
-          const { taxas, timestamp } = JSON.parse(cached);
-          // Verificar se o cache tem menos de 24 horas
-          if (Date.now() - timestamp < 24 * 60 * 60 * 1000) {
-            return taxas;
-          }
-        } catch (e) {
-          // Ignorar erro de parse
-        }
-      }
-    }
-    return {};
-  });
+  const [refreshCount, setRefreshCount] = useState(0);
 
-  // Modificar o objeto de taxas fallback para incluir todas as moedas disponíveis
-  const taxasFallback = {
-    USD: 1,
-    BRL: 5.05,
-    EUR: 0.92,
-    GBP: 0.79,
-    JPY: 149.5,
-    CNY: 7.1,
-    AUD: 1.52,
-    CAD: 1.35,
-    CHF: 0.88,
-    HKD: 7.82,
-    NZD: 1.64,
-    SEK: 10.42,
-    KRW: 1331.21,
-    SGD: 1.34,
-    NOK: 10.58,
-    MXN: 17.05,
-    INR: 83.12,
-    ZAR: 18.82,
-    TRY: 30.43,
-    AED: 3.67,
-    SAR: 3.75,
-    ILS: 3.82,
-    EGP: 30.9,
-    MAD: 10.2,
-    NGN: 460.5,
-    ARS: 350.05,
-    CLP: 870.5,
-    PEN: 3.7,
-    UYU: 39.5,
-    PLN: 4.15,
-    CZK: 23.4,
-    THB: 35.8,
-    MYR: 4.75,
-    DKK: 6.95,
-  };
-
-  // Buscar taxas de câmbio
   useEffect(() => {
-    const buscarTaxas = async () => {
-      try {
-        setCarregando(true);
-        setErro(null);
+    let cancelled = false;
 
-        // Usar taxas do cache enquanto carrega
-        if (Object.keys(taxasCache).length > 0) {
-          setTaxas(taxasCache);
-        } else {
-          // Se não há cache, usar fallback imediatamente
-          setTaxas(taxasFallback);
+    const buscarTaxas = async () => {
+      let cachedRates: Record<string, number> = {};
+      let cachedDate = "";
+      setCarregando(true);
+      setErro(null);
+
+      try {
+        const cached = localStorage.getItem("taxas_cache");
+        if (cached) {
+          const parsed = JSON.parse(cached) as {
+            taxas?: Record<string, unknown>;
+            timestamp?: number;
+            date?: string;
+          };
+          const isFresh =
+            typeof parsed.timestamp === "number" &&
+            Date.now() - parsed.timestamp < 24 * 60 * 60 * 1000;
+
+          if (isFresh && parsed.taxas) {
+            cachedRates = Object.fromEntries(
+              Object.entries(parsed.taxas).filter(
+                ([, rate]) => typeof rate === "number" && Number.isFinite(rate)
+              )
+            ) as Record<string, number>;
+            cachedRates.USD = 1;
+            cachedDate = parsed.date ?? new Date(parsed.timestamp!).toLocaleDateString("pt-BR");
+            if (!cancelled) {
+              setTaxas(cachedRates);
+              setUltimaAtualizacao(cachedDate);
+            }
+          }
+        }
+      } catch {
+        cachedRates = {};
+      }
+
+      try {
+        const response = await fetch("https://api.frankfurter.dev/v2/rates?base=USD");
+        if (!response.ok) throw new Error("Falha ao consultar taxas de referência.");
+
+        const data = (await response.json()) as {
+          date?: string;
+          quote?: string;
+          rate?: number;
+        }[];
+        if (!Array.isArray(data) || data.length === 0) {
+          throw new Error("A API não retornou taxas de referência.");
         }
 
-        const response = await fetch(
-          "https://v6.exchangerate-api.com/v6/YOUR_API_KEY/latest/USD"
+        const latestRates = data.reduce<Record<string, number>>(
+          (result, item) => {
+            if (item.quote && typeof item.rate === "number" && Number.isFinite(item.rate)) {
+              result[item.quote] = item.rate;
+            }
+            return result;
+          },
+          { USD: 1 }
         );
-        const data = await response.json();
+        const latestDate = data.find((item) => item.date)?.date ?? "";
+        if (Object.keys(latestRates).length < 2) {
+          throw new Error("A API não retornou taxas utilizáveis.");
+        }
 
-        if (data.result === "success") {
-          setTaxas(data.conversion_rates);
-          setTaxasCache(data.conversion_rates);
-          if (typeof window !== "undefined") {
+        if (!cancelled) {
+          setTaxas(latestRates);
+          setUltimaAtualizacao(
+            latestDate
+              ? new Date(`${latestDate}T00:00:00`).toLocaleDateString("pt-BR")
+              : ""
+          );
+          try {
             localStorage.setItem(
               "taxas_cache",
-              JSON.stringify({
-                taxas: data.conversion_rates,
-                timestamp: Date.now(),
-              })
+              JSON.stringify({ taxas: latestRates, timestamp: Date.now(), date: latestDate })
             );
+          } catch {
+            // A conversão continua disponível se o navegador bloquear o cache.
           }
-          setUltimaAtualizacao(new Date().toLocaleString());
-        } else {
-          throw new Error("Falha ao obter taxas de câmbio");
         }
-      } catch (error) {
-        setErro("Usando valores em cache para conversão");
-        // Se temos cache, continuar usando
-        if (Object.keys(taxasCache).length > 0) {
-          setTaxas(taxasCache);
+      } catch {
+        if (cancelled) return;
+        if (Object.keys(cachedRates).length > 1) {
+          setTaxas(cachedRates);
+          setUltimaAtualizacao(cachedDate);
+          setErro("Não foi possível atualizar as taxas. Usando o cache recente do navegador.");
         } else {
-          // Usar fallback se não há cache
-          setTaxas(taxasFallback);
-          setUltimaAtualizacao("Usando valores offline");
+          setTaxas({ USD: 1 });
+          setErro("Não foi possível carregar as taxas de referência. Tente novamente mais tarde.");
         }
       } finally {
-        setCarregando(false);
+        if (!cancelled) setCarregando(false);
       }
     };
 
-    buscarTaxas();
-    // Atualizar a cada 1 hora
-    const intervalo = setInterval(buscarTaxas, 3600000);
-    return () => clearInterval(intervalo);
-  }, [taxasCache]);
+    void buscarTaxas();
+    const intervalo = setInterval(() => void buscarTaxas(), 3600000);
+    return () => {
+      cancelled = true;
+      clearInterval(intervalo);
+    };
+  }, [refreshCount]);
 
   // Converter valores
   const converter = () => {
@@ -216,13 +208,13 @@ export default function ConversorMoeda() {
       const valorConvertido = valorEmUSD * taxas[moedaPara];
 
       setResultado(valorConvertido);
-    } catch (error) {
+    } catch {
       toast.error("Erro ao realizar conversão");
     }
   };
 
   // Formatar valor monetário
-  const formatarMoeda = (valor: number, moeda: string) => {
+  const formatarMoeda = (valor: number) => {
     return new Intl.NumberFormat("pt-BR", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 4,
@@ -239,14 +231,14 @@ export default function ConversorMoeda() {
   const atualizarTaxas = () => {
     setTaxas({});
     setCarregando(true);
-    // O useEffect vai cuidar da atualização
+    setRefreshCount((count) => count + 1);
   };
 
   return (
     <div className="w-full min-h-screen bg-white">
       <PageHeader
         title="Conversor de Moedas"
-        description="Converta valores entre diferentes moedas do mundo todo"
+        description="Converte um valor entre moedas para viajantes, estudantes e quem acompanha preços internacionais. Escolha as moedas de origem e destino, informe o valor e clique em Converter."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">
@@ -256,7 +248,7 @@ export default function ConversorMoeda() {
               <div>
                 <CardTitle>Conversor de Moedas</CardTitle>
                 <CardDescription>
-                  Converta valores entre diferentes moedas do mundo todo
+                  Taxas de referência da Frankfurter, não cotações em tempo real.
                 </CardDescription>
               </div>
               <div className="text-sm text-muted-foreground">
@@ -326,7 +318,7 @@ export default function ConversorMoeda() {
                               regiao.charAt(0).toUpperCase() + regiao.slice(1)
                             }
                           >
-                            {moedas.map((moeda) => (
+                            {moedas.filter((moeda) => taxas[moeda.id] !== undefined).map((moeda) => (
                               <option key={moeda.id} value={moeda.id}>
                                 {moeda.nome} ({moeda.id})
                               </option>
@@ -352,7 +344,7 @@ export default function ConversorMoeda() {
                               regiao.charAt(0).toUpperCase() + regiao.slice(1)
                             }
                           >
-                            {moedas.map((moeda) => (
+                            {moedas.filter((moeda) => taxas[moeda.id] !== undefined).map((moeda) => (
                               <option key={moeda.id} value={moeda.id}>
                                 {moeda.nome} ({moeda.id})
                               </option>
@@ -402,14 +394,11 @@ export default function ConversorMoeda() {
                   >
                     <div className="text-lg font-medium">Resultado:</div>
                     <div className="text-2xl font-bold text-green-700">
-                      {formatarMoeda(resultado, moedaPara)} {moedaPara}
+                      {formatarMoeda(resultado)} {moedaPara}
                     </div>
                     <div className="text-sm text-gray-600 mt-2">
                       <span className="font-medium">Taxa:</span> 1 {moedaDe} ={" "}
-                      {formatarMoeda(
-                        taxas[moedaPara] / taxas[moedaDe],
-                        moedaPara
-                      )}{" "}
+                      {formatarMoeda(taxas[moedaPara] / taxas[moedaDe])}{" "}
                       {moedaPara}
                     </div>
                   </motion.div>

@@ -89,7 +89,7 @@ export default function ValidadorTituloEleitor() {
     <div className="min-h-screen bg-gray-50">
       <PageHeader
         title="Validador de Título de Eleitor"
-        description="Verifique a validade de qualquer título de eleitor"
+        description="Verifica os dígitos de um título de eleitor para testes de formulário e cadastro. Informe os 12 dígitos e clique em Validar Título; não consulta a Justiça Eleitoral."
         showBackButton={true}
       />
       <div className="container mx-auto px-4 py-8">

@@ -36,7 +36,7 @@ export default function OrdenadorAlfabetico() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Ordenador Alfabético"
-        description="Aqui vocês pode ordenar um texto."
+        description="Organiza listas de estudantes, contatos ou dados em ordem crescente ou decrescente. Cole itens separados por linha ou vírgula, escolha as opções e clique em Ordenar."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

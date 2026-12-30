@@ -17,7 +17,7 @@ export default function InverterTexto() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Inverter Texto"
-        description="Inverter Texto"
+        description="Inverte a ordem dos caracteres para brincadeiras, exercícios de programação e manipulação de texto. Digite ou cole uma frase e clique em Inverter."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

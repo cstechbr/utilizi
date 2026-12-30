@@ -78,7 +78,7 @@ export default function ValidadorRG() {
     <div className="min-h-screen bg-gray-50">
       <PageHeader
         title="Validador de RG"
-        description="Verifique a validade de qualquer RG com formatação automática"
+        description="Confere se um RG informado passa pela verificação de formato e dígito implementada, útil para testar formulários. Digite o número e clique em Validar RG."
         showBackButton={true}
       />
       <div className="container mx-auto px-4 py-8">

@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Gerador de CNH | Utilizi Brasil",
+  title: "Gerador de CNH | Utilizi BR",
   description:
-    "Gere números de CNH válidos para testes e desenvolvimento. Ferramenta gratuita que segue as regras do DENATRAN.",
+    "Gere números fictícios no formato de CNH para testar validações e protótipos. O resultado não é uma carteira de habilitação real.",
   keywords: [
     "gerador de CNH",
     "criar CNH",
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     "gerador CNH grátis",
   ],
   openGraph: {
-    title: "Gerador de CNH Online Grátis | Utilizi Brasil",
-    description: "Gere números de CNH válidos instantaneamente para testes e desenvolvimento.",
+    title: "Gerador de CNH Online Grátis | Utilizi BR",
+    description: "Gere números fictícios no formato de CNH para testar validações e protótipos. O resultado não é uma carteira de habilitação real.",
     type: "website",
     locale: "pt_BR",
   },

@@ -92,7 +92,7 @@ export default function ValidadorCNPJ() {
     <div className="min-h-screen bg-gray-50">
       <PageHeader
         title="Validador de CNPJ"
-        description="Verifique a validade de qualquer CNPJ com formatação automática"
+        description="Confere formato e dígitos verificadores de CNPJ para contadores e equipes de QA. Digite o número e clique em Validar CNPJ; não consulta a situação da empresa."
         showBackButton={true}
       />
       <div className="container mx-auto px-4 py-8">

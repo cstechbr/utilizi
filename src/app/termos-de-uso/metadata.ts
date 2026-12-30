@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Termos de Uso | Utilizi Brasil",
-  description: "Termos e condições de uso da plataforma Utilizi Brasil. Leia nossas políticas e diretrizes.",
+  title: "Termos de Uso | Utilizi BR",
+  description: "Termos e condições de uso da plataforma Utilizi BR. Leia nossas políticas e diretrizes.",
   keywords: [
     "termos de uso",
     "condições de uso",
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
     "acordo de uso",
   ],
   openGraph: {
-    title: "Termos de Uso | Utilizi Brasil",
-    description: "Termos e condições de uso da plataforma Utilizi Brasil.",
+    title: "Termos de Uso | Utilizi BR",
+    description: "Termos e condições de uso da plataforma Utilizi BR.",
     type: "website",
     locale: "pt_BR",
   },

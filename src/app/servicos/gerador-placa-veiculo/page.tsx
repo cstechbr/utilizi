@@ -31,7 +31,7 @@ export default function GeradorPlacaVeiculo() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Gerador de Placa de Veículo"
-        description="Gerador de Placa de Veículo"
+        description="Cria combinações fictícias de placas nos formatos brasileiro antigo e Mercosul para protótipos e testes. Clique em Gerar Placa e copie o resultado."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

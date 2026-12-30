@@ -254,7 +254,7 @@ export default function GeradorCEP() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Gerador de CEP"
-        description="Gerador de CEP"
+        description="Gera um CEP de exemplo para protótipos e cadastros de teste. Escolha estado e cidade e clique em Gerar CEP; não use o resultado para correspondências reais."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

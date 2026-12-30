@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Gerador de Senha | Utilizi Brasil",
+  title: "Gerador de Senha | Utilizi BR",
   description:
-    "Crie senhas fortes e seguras com nosso gerador online. Personalize o tamanho e os tipos de caracteres para criar senhas únicas.",
+    "Crie combinações de senha escolhendo tamanho, quantidade e tipos de caracteres. A ferramenta usa geração aleatória simples; evite usar o resultado em contas críticas.",
   keywords: [
     "gerador de senha",
     "criar senha forte",
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     "criar senha segura",
   ],
   openGraph: {
-    title: "Gerador de Senha Segura Online | Utilizi Brasil",
+    title: "Gerador de Senha Segura Online | Utilizi BR",
     description:
-      "Crie senhas fortes e seguras instantaneamente. Personalize sua senha com diferentes tipos de caracteres.",
+      "Crie combinações de senha escolhendo tamanho, quantidade e tipos de caracteres. A ferramenta usa geração aleatória simples; evite usar o resultado em contas críticas.",
     type: "website",
     locale: "pt_BR",
   },

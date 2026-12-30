@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Inversor de texto | Utilizi Brasil",
-  description:
-    "Aqui vocês pode inverter um texto.",
+  title: "Inversor de texto | Utilizi BR",
+  description: "Inverta a ordem dos caracteres de um texto para exercícios, brincadeiras ou testes. Digite ou cole o conteúdo e gere a versão invertida.",
   keywords: [
     "inverter texto",
     "inversor de texto",
@@ -11,8 +10,8 @@ export const metadata: Metadata = {
     "texto invertido",
   ],
   openGraph: {
-    title: "Inversor de texto Online | Utilizi Brasil",
-    description: "Inversor de texto facilmente para seus projetos.",
+    title: "Inversor de texto Online | Utilizi BR",
+    description: "Inverta a ordem dos caracteres de um texto para exercícios, brincadeiras ou testes. Digite ou cole o conteúdo e gere a versão invertida.",
     type: "website",
     locale: "pt_BR",
   },

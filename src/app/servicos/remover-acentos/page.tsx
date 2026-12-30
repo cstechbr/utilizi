@@ -24,7 +24,7 @@ export default function RemoverAcentos() {
     <div className="w-full min-h-screen bg-white">
       <PageHeader
         title="Remover Acentos"
-        description="Aqui você pode remover acentos de um texto."
+        description="Retira sinais diacríticos sem apagar pontuação, útil para sistemas que exigem texto sem acentos. Cole o conteúdo e clique em Remover Acentos para copiar o resultado."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

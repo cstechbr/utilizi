@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Gerador de Placa de Veículo | Utilizi Brasil",
+  title: "Gerador de Placa de Veículo | Utilizi BR",
   description:
-    "Gere placas de veículos válidas nos padrões Mercosul e antigo. Ferramenta gratuita para testes e desenvolvimento.",
+    "Gere combinações fictícias de placas nos formatos antigo e Mercosul para testar formulários e protótipos. Não identifica um veículo real.",
   keywords: [
     "gerador de placa",
     "placa Mercosul",
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     "placa de veículo",
   ],
   openGraph: {
-    title: "Gerador de Placa de Veículo Online | Utilizi Brasil",
-    description: "Gere placas de veículos válidas instantaneamente nos padrões Mercosul e antigo.",
+    title: "Gerador de Placa de Veículo Online | Utilizi BR",
+    description: "Gere combinações fictícias de placas nos formatos antigo e Mercosul para testar formulários e protótipos. Não identifica um veículo real.",
     type: "website",
     locale: "pt_BR",
   },

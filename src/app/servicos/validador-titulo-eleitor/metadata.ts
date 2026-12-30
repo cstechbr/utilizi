@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Validador de Título de Eleitor | Utilizi Brasil",
-  description:
-    "Verifique se um título de eleitor é válido com nossa ferramenta gratuita. Validação automática seguindo as regras do TSE.",
+  title: "Validador de Título de Eleitor | Utilizi BR",
+  description: "Confira formato e dígitos de um título de eleitor para testes. A validação é local e não consulta situação eleitoral nem registros oficiais.",
   keywords: [
     "validador de título de eleitor",
     "verificar título de eleitor",
@@ -18,9 +17,8 @@ export const metadata: Metadata = {
     "Justiça Eleitoral",
   ],
   openGraph: {
-    title: "Validador de Título de Eleitor Online Grátis | Utilizi Brasil",
-    description:
-      "Verifique se um título de eleitor é válido instantaneamente. Ferramenta gratuita de validação seguindo as regras do TSE.",
+    title: "Validador de Título de Eleitor Online Grátis | Utilizi BR",
+    description: "Confira formato e dígitos de um título de eleitor para testes. A validação é local e não consulta situação eleitoral nem registros oficiais.",
     type: "website",
     locale: "pt_BR",
   },

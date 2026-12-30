@@ -43,7 +43,7 @@ export default function GeradorSenhas() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Gerador de Senhas"
-        description="Aqui vocês pode gerar senhas seguras."
+        description="Cria combinações de senha para contas de teste e uso cotidiano. Escolha tamanho, quantidade e tipos de caracteres; gere e copie. Evite usar para contas críticas."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

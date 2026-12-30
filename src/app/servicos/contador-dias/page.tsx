@@ -43,7 +43,7 @@ export default function ContadorDias() {
     <div className="w-full min-h-screen bg-white">
       <PageHeader
         title="Contador de Dias"
-        description="Aqui voce pode calcular a quantidade de dias entre duas datas"
+        description="Conta os dias corridos entre duas datas para planejamento pessoal, prazos e estudos. Selecione a data inicial e a final para ver a diferença."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

@@ -209,7 +209,12 @@ const converterTemperatura = (valor: number, de: string, para: string): number =
 }
 
 // Função para converter moeda (caso especial)
-const converterMoeda = (valor: number, de: string, para: string, taxas: any): number => {
+const converterMoeda = (
+  valor: number,
+  de: string,
+  para: string,
+  taxas: Record<string, number>
+): number => {
   if (de === para) return valor
 
   // Converter para a moeda base (BRL) primeiro
@@ -220,7 +225,7 @@ const converterMoeda = (valor: number, de: string, para: string, taxas: any): nu
 }
 
 // Função para formatar o resultado com base na categoria
-const formatarResultado = (valor: number, categoria: string, unidade: string): string => {
+const formatarResultado = (valor: number, categoria: string): string => {
   if (categoria === "moeda") {
     return valor.toFixed(2)
   } else if (categoria === "temperatura") {
@@ -301,7 +306,7 @@ export function ConversorUnidadesNovo() {
     }
     // Para outras categorias, usamos os fatores de conversão
     else if ("fatores" in categoria) {
-      const fatores = categoria.fatores as Record<string, number>
+      const fatores = categoria.fatores as unknown as Record<string, number>
       const fatorDe = fatores[unidadeDe]
       const fatorPara = fatores[unidadePara]
       resultadoConversao = (valorNumerico * fatorDe) / fatorPara
@@ -310,7 +315,7 @@ export function ConversorUnidadesNovo() {
     }
 
     setResultado(resultadoConversao)
-    setResultadoFormatado(formatarResultado(resultadoConversao, categoriaAtiva, unidadePara))
+    setResultadoFormatado(formatarResultado(resultadoConversao, categoriaAtiva))
   }
 
   const trocarUnidades = () => {
@@ -440,7 +445,7 @@ export function ConversorUnidadesNovo() {
             } else if (categoria.id === "moeda" && "taxas" in categoria) {
               resultadoRapido = converterMoeda(valorNumerico, config.de, config.para, categoria.taxas)
             } else if ("fatores" in categoria) {
-              const fatores = categoria.fatores as Record<string, number>
+              const fatores = categoria.fatores as unknown as Record<string, number>
               const fatorDe = fatores[config.de]
               const fatorPara = fatores[config.para]
               resultadoRapido = (valorNumerico * fatorDe) / fatorPara
@@ -449,7 +454,7 @@ export function ConversorUnidadesNovo() {
             }
 
             const resultadoFormatadoRapido = resultadoRapido
-              ? formatarResultado(resultadoRapido, categoria.id, config.para)
+              ? formatarResultado(resultadoRapido, categoria.id)
               : ""
 
             const unidadeDeNome = categoria.unidades.find((u) => u.id === config.de)?.nome.split(" ")[0]

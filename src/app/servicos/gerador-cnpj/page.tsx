@@ -30,7 +30,7 @@ export default function GeradorCNPJ() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Gerador de CNPJ"
-        description="Gerador de CNPJ"
+        description="Cria CNPJs fictícios com dígitos verificadores para testar cadastros empresariais e integrações. Clique em Gerar CNPJ e copie o valor para seus testes."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">

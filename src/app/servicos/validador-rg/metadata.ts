@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Validador de RG | Utilizi Brasil",
-  description:
-    "Verifique se um RG é válido com nossa ferramenta gratuita. Validação automática seguindo as regras da SSP.",
+  title: "Validador de RG | Utilizi BR",
+  description: "Verifique o formato e o dígito de um RG de teste. Informe o número e consulte o resultado da validação local do formulário.",
   keywords: [
     "validador de RG",
     "verificar RG",
@@ -19,9 +18,8 @@ export const metadata: Metadata = {
     "documento de identidade",
   ],
   openGraph: {
-    title: "Validador de RG Online Grátis | Utilizi Brasil",
-    description:
-      "Verifique se um RG é válido instantaneamente. Ferramenta gratuita de validação de RG seguindo as regras oficiais.",
+    title: "Validador de RG Online Grátis | Utilizi BR",
+    description: "Verifique o formato e o dígito de um RG de teste. Informe o número e consulte o resultado da validação local do formulário.",
     type: "website",
     locale: "pt_BR",
   },

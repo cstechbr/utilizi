@@ -29,7 +29,7 @@ export default function ConverterJSON() {
     <div className="w-full min-h-screen">
       <PageHeader
         title="Converter dados para o formato JSON"
-        description="Aqui vocês pode converter dados para o formato JSON."
+        description="Formata um objeto JavaScript como JSON para desenvolvedores e estudantes. Cole um objeto de teste confiável, clique em Converter para JSON e copie o resultado."
         showBackButton={true}
       />
       <div className="container mx-auto px-6 py-8">
